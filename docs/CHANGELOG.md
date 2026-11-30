@@ -2,8 +2,13 @@
 
 Automated ledger of every matrix update, routing diff, and live source probe recorded by CI.
 
-- **Last Updated (UTC):** `2026-11-28T14:39:43Z`
-- **Recorded Runs:** `12` (retained up to `52`)
+- **Last Updated (UTC):** `2026-11-30T17:37:26Z`
+- **Recorded Runs:** `13` (retained up to `52`)
+
+## 2026-11-30T17:37:26Z — `2026-W49` (telemetry refresh)
+
+- **Trigger:** `ci-schedule` | **Hash:** `b30ad13b11b4` | **Sources:** `6/6 healthy, avg 180 ms`
+- ISO week rolled over: 2026-W48 -> 2026-W49
 
 ## 2026-11-28T14:39:43Z — `2026-W48` (telemetry refresh)
 
