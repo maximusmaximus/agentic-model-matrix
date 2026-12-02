@@ -2,9 +2,25 @@
   "schema_version": "1.1.0",
   "repository": "maximusmaximus/agentic-model-matrix",
   "max_entries": 52,
-  "updated_at": "2026-11-30T17:37:26Z",
-  "total_runs": 13,
+  "updated_at": "2026-12-02T00:36:05Z",
+  "total_runs": 14,
   "runs": [
+    {
+      "timestamp": "2026-12-02T00:36:05Z",
+      "week_id": "2026-W49",
+      "schema_version": "1.1.0",
+      "content_hash": "b30ad13b11b4c37fadc4c9feb2a8441a83204651320eaa3d866424443cf2d9f8",
+      "trigger": "ci-schedule",
+      "routing_changed": false,
+      "sources_healthy": 6,
+      "sources_total": 6,
+      "avg_latency_ms": 173.2,
+      "changes": [
+        "Upstream update detected on `antigravity-docs` (Last-Modified: Tue, 01 Dec 2026 21:24:09 GMT)",
+        "Upstream update detected on `antigravity-changelog` (Last-Modified: Tue, 01 Dec 2026 21:24:09 GMT)",
+        "Upstream update detected on `livebench-coding` (Last-Modified: Tue, 01 Dec 2026 23:53:16 GMT)"
+      ]
+    },
     {
       "timestamp": "2026-11-30T17:37:26Z",
       "week_id": "2026-W49",
