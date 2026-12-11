@@ -1,20 +1,19 @@
 {
   "schema_version": "1.1.0",
   "week_id": "2026-W50",
-  "generated_at": "2026-12-10T21:32:34Z",
+  "generated_at": "2026-12-11T22:34:26Z",
   "content_hash": "b30ad13b11b4c37fadc4c9feb2a8441a83204651320eaa3d866424443cf2d9f8",
   "repository": "maximusmaximus/agentic-model-matrix",
   "pages_url": "https://maximusmaximus.github.io/agentic-model-matrix/",
   "last_update": {
-    "timestamp": "2026-12-10T21:32:34Z",
+    "timestamp": "2026-12-11T22:34:26Z",
     "week_id": "2026-W50",
     "trigger": "ci-schedule",
     "routing_changed": false,
-    "diff_count": 3,
+    "diff_count": 2,
     "changes": [
-      "Upstream update detected on `antigravity-docs` (Last-Modified: Thu, 10 Dec 2026 21:24:12 GMT)",
-      "Upstream update detected on `antigravity-changelog` (Last-Modified: Thu, 10 Dec 2026 21:24:11 GMT)",
-      "Upstream update detected on `livebench-coding` (Last-Modified: Thu, 10 Dec 2026 07:31:23 GMT)"
+      "Upstream update detected on `antigravity-docs` (Last-Modified: Fri, 11 Dec 2026 19:32:13 GMT)",
+      "Upstream update detected on `antigravity-changelog` (Last-Modified: Fri, 11 Dec 2026 19:32:12 GMT)"
     ]
   },
   "metrics": {
@@ -25,8 +24,8 @@
     "sources_total": 6,
     "sources_healthy": 6,
     "sources_health_pct": 100.0,
-    "avg_source_latency_ms": 203.4,
-    "total_recorded_runs": 22,
+    "avg_source_latency_ms": 191.5,
+    "total_recorded_runs": 23,
     "stage5_pinned_to_gemini": true,
     "total_routing_changes": 2,
     "last_model_change_at": "2026-11-19T15:56:02Z"
@@ -76,9 +75,9 @@
       "status": "http_200",
       "http_status": 200,
       "healthy": true,
-      "latency_ms": 281.8,
-      "last_modified": "Thu, 10 Dec 2026 21:24:12 GMT",
-      "checked_at": "2026-12-10T21:32:34Z"
+      "latency_ms": 333.5,
+      "last_modified": "Fri, 11 Dec 2026 19:32:13 GMT",
+      "checked_at": "2026-12-11T22:34:26Z"
     },
     {
       "id": "antigravity-changelog",
@@ -88,9 +87,9 @@
       "status": "http_200",
       "http_status": 200,
       "healthy": true,
-      "latency_ms": 446.2,
-      "last_modified": "Thu, 10 Dec 2026 21:24:11 GMT",
-      "checked_at": "2026-12-10T21:32:34Z"
+      "latency_ms": 307.3,
+      "last_modified": "Fri, 11 Dec 2026 19:32:12 GMT",
+      "checked_at": "2026-12-11T22:34:26Z"
     },
     {
       "id": "arena-coding",
@@ -100,9 +99,9 @@
       "status": "http_200",
       "http_status": 200,
       "healthy": true,
-      "latency_ms": 94.9,
+      "latency_ms": 157.8,
       "last_modified": null,
-      "checked_at": "2026-12-10T21:32:34Z"
+      "checked_at": "2026-12-11T22:34:26Z"
     },
     {
       "id": "swe-bench-verified",
@@ -112,9 +111,9 @@
       "status": "http_200",
       "http_status": 200,
       "healthy": true,
-      "latency_ms": 238.7,
+      "latency_ms": 140.8,
       "last_modified": "Wed, 09 Dec 2026 08:30:39 GMT",
-      "checked_at": "2026-12-10T21:32:34Z"
+      "checked_at": "2026-12-11T22:34:26Z"
     },
     {
       "id": "livebench-coding",
@@ -124,9 +123,9 @@
       "status": "http_200",
       "http_status": 200,
       "healthy": true,
-      "latency_ms": 111.5,
+      "latency_ms": 96.6,
       "last_modified": "Thu, 10 Dec 2026 07:31:23 GMT",
-      "checked_at": "2026-12-10T21:32:34Z"
+      "checked_at": "2026-12-11T22:34:26Z"
     },
     {
       "id": "cloudflare-workers-docs",
@@ -136,9 +135,9 @@
       "status": "http_200",
       "http_status": 200,
       "healthy": true,
-      "latency_ms": 47.5,
+      "latency_ms": 113.3,
       "last_modified": null,
-      "checked_at": "2026-12-10T21:32:34Z"
+      "checked_at": "2026-12-11T22:34:26Z"
     }
   ]
 }

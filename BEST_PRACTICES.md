@@ -2,9 +2,9 @@
 
 - **Week:** `2026-W50`
 - **Schema Version:** `1.1.0`
-- **Generated At (UTC):** `2026-12-10T21:32:34Z`
+- **Generated At (UTC):** `2026-12-11T22:34:26Z`
 - **Content Hash:** `b30ad13b11b4`
-- **Evaluation Sources:** `6/6` healthy (avg probe latency `203 ms`)
+- **Evaluation Sources:** `6/6` healthy (avg probe latency `192 ms`)
 - **Governance:** PR-merge gated (`requires_pr_merge: true`) — CI validates security, schema, tests, and site parity before merge.
 - **App Build Policy:** **Stage 5 (`app_build`) is strictly pinned to Gemini models running on Antigravity (`agy`)** with an ordered quota fallback chain.
 
@@ -131,9 +131,9 @@
 
 | Source ID | Kind | URL | Status | Latency | Last-Modified |
 | --- | --- | --- | --- | --- | --- |
-| `antigravity-docs` | `platform_docs` | https://antigravity.google/docs | `http_200` | `282 ms` | `Thu, 10 Dec 2026 21:24:12 GMT` |
-| `antigravity-changelog` | `platform_changelog` | https://antigravity.google/changelog | `http_200` | `446 ms` | `Thu, 10 Dec 2026 21:24:11 GMT` |
-| `arena-coding` | `public_leaderboard` | https://arena.ai/ | `http_200` | `95 ms` | — |
-| `swe-bench-verified` | `public_benchmark` | https://www.swebench.com/ | `http_200` | `239 ms` | `Wed, 09 Dec 2026 08:30:39 GMT` |
-| `livebench-coding` | `public_benchmark` | https://livebench.ai/ | `http_200` | `112 ms` | `Thu, 10 Dec 2026 07:31:23 GMT` |
-| `cloudflare-workers-docs` | `runtime_docs` | https://developers.cloudflare.com/workers/ | `http_200` | `48 ms` | — |
+| `antigravity-docs` | `platform_docs` | https://antigravity.google/docs | `http_200` | `334 ms` | `Fri, 11 Dec 2026 19:32:13 GMT` |
+| `antigravity-changelog` | `platform_changelog` | https://antigravity.google/changelog | `http_200` | `307 ms` | `Fri, 11 Dec 2026 19:32:12 GMT` |
+| `arena-coding` | `public_leaderboard` | https://arena.ai/ | `http_200` | `158 ms` | — |
+| `swe-bench-verified` | `public_benchmark` | https://www.swebench.com/ | `http_200` | `141 ms` | `Wed, 09 Dec 2026 08:30:39 GMT` |
+| `livebench-coding` | `public_benchmark` | https://livebench.ai/ | `http_200` | `97 ms` | `Thu, 10 Dec 2026 07:31:23 GMT` |
+| `cloudflare-workers-docs` | `runtime_docs` | https://developers.cloudflare.com/workers/ | `http_200` | `113 ms` | — |
