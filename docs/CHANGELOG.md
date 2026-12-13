@@ -2,8 +2,14 @@
 
 Automated ledger of every matrix update, routing diff, and live source probe recorded by CI.
 
-- **Last Updated (UTC):** `2026-12-12T21:10:53Z`
-- **Recorded Runs:** `24` (retained up to `52`)
+- **Last Updated (UTC):** `2026-12-13T20:31:16Z`
+- **Recorded Runs:** `25` (retained up to `52`)
+
+## 2026-12-13T20:31:16Z — `2026-W50` (telemetry refresh)
+
+- **Trigger:** `ci-schedule` | **Hash:** `b30ad13b11b4` | **Sources:** `6/6 healthy, avg 241 ms`
+- Upstream update detected on `antigravity-docs` (Last-Modified: Sun, 13 Dec 2026 18:53:57 GMT)
+- Upstream update detected on `antigravity-changelog` (Last-Modified: Sun, 13 Dec 2026 18:53:56 GMT)
 
 ## 2026-12-12T21:10:53Z — `2026-W50` (telemetry refresh)
 
