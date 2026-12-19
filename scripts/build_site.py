@@ -746,12 +746,23 @@ def render_index_html(
         const healthPct = totalSrc > 0 ? Math.round((healthy / totalSrc) * 100) : 0;
         const avgLat = metrics.avg_source_latency_ms != null ? Math.round(metrics.avg_source_latency_ms) + " ms" : "n/a";
         const lastRun = (stats && stats.last_update) || {{}};
+        const catalog = (stats && stats.upstream_catalog) || (routing && routing.upstream_catalog) || null;
+        const latestModel = catalog && catalog.latest_versions && catalog.latest_versions.model;
+        const latestApp = catalog && catalog.latest_versions && catalog.latest_versions.app;
+        const latestCli = catalog && catalog.latest_versions && catalog.latest_versions.cli;
 
         const kpis = [
           {{
             label: "Last Updated",
             value: relativeTime(routing.generated_at),
             sub: routing.generated_at + " · " + (lastRun.trigger || "ci")
+          }},
+          {{
+            label: "Latest Upstream Launch",
+            value: (latestModel && latestModel.version) ? latestModel.version : "Synced",
+            sub: latestModel
+              ? (latestModel.date + " · App v" + ((latestApp && latestApp.version) || "—") + " · CLI v" + ((latestCli && latestCli.version) || "—"))
+              : "Live Antigravity catalog"
           }},
           {{
             label: "Source Health",

@@ -17,6 +17,9 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: read
+    outputs:
+      expected_generated_at: ${{ steps.meta.outputs.generated_at }}
+      expected_hash: ${{ steps.meta.outputs.content_hash }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -29,6 +32,15 @@ jobs:
         run: |
           python scripts/security_scan.py --root .
           python scripts/generate_weekly_matrix.py --root . --check
+      - name: Read expected live metadata
+        id: meta
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          stats = json.load(open("stats.json", encoding="utf-8"))
+          print(f"generated_at={stats.get('generated_at', '')}")
+          print(f"content_hash={stats.get('content_hash', '')}")
+          PY
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v5
         with:
@@ -38,14 +50,88 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     permissions:
+      actions: read
       pages: write
       id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deploy_1.outputs.page_url || steps.deploy_2.outputs.page_url || steps.deploy_3.outputs.page_url }}
     steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
+      - name: Wait for github-pages artifact visibility
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          for attempt in 1 2 3 4 5 6; do
+            COUNT=$(gh api "repos/${REPO}/actions/runs/${RUN_ID}/artifacts" --jq '[.artifacts[] | select(.name == "github-pages" and .expired == false)] | length' 2>/dev/null || echo "0")
+            if [ "${COUNT:-0}" -ge 1 ]; then
+              echo "github-pages artifact visible on attempt ${attempt}."
+              exit 0
+            fi
+            echo "Waiting for github-pages artifact metadata (attempt ${attempt}/6)..."
+            sleep 5
+          done
+          echo "Proceeding to deploy-pages after artifact visibility poll."
+
+      - name: Deploy to GitHub Pages (attempt 1)
+        id: deploy_1
+        continue-on-error: true
         uses: actions/deploy-pages@v5
+
+      - name: Backoff before retry 2
+        if: steps.deploy_1.outcome != 'success'
+        run: |
+          echo "Attempt 1 failed; waiting 20s before retry..."
+          sleep 20
+
+      - name: Deploy to GitHub Pages (attempt 2)
+        id: deploy_2
+        if: steps.deploy_1.outcome != 'success'
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+
+      - name: Backoff before retry 3
+        if: steps.deploy_1.outcome != 'success' && steps.deploy_2.outcome != 'success'
+        run: |
+          echo "Attempt 2 failed; waiting 40s before final retry..."
+          sleep 40
+
+      - name: Deploy to GitHub Pages (attempt 3)
+        id: deploy_3
+        if: steps.deploy_1.outcome != 'success' && steps.deploy_2.outcome != 'success'
+        uses: actions/deploy-pages@v5
+
+      - name: Verify live GitHub Pages serves latest build
+        env:
+          EXPECTED_AT: ${{ needs.build.outputs.expected_generated_at }}
+          EXPECTED_HASH: ${{ needs.build.outputs.expected_hash }}
+          PAGES_URL: https://maximusmaximus.github.io/agentic-model-matrix/stats.json
+        run: |
+          python - <<'PY'
+          import json, os, sys, time, urllib.request
+
+          expected_at = os.environ.get("EXPECTED_AT", "")
+          expected_hash = os.environ.get("EXPECTED_HASH", "")
+          base_url = os.environ["PAGES_URL"]
+
+          for attempt in range(1, 13):
+              url = f"{base_url}?cb={int(time.time())}-{attempt}"
+              try:
+                  req = urllib.request.Request(url, headers={"Cache-Control": "no-cache", "User-Agent": "agentic-model-matrix-cd/1.2"})
+                  with urllib.request.urlopen(req, timeout=10) as r:
+                      data = json.loads(r.read().decode("utf-8"))
+                  live_at = data.get("generated_at", "")
+                  live_hash = data.get("content_hash", "")
+                  if live_at == expected_at and live_hash == expected_hash:
+                      print(f"LIVE VERIFIED (attempt {attempt}): {live_at} hash={live_hash[:12]}")
+                      sys.exit(0)
+                  print(f"Attempt {attempt}/12: CDN still serving {live_at} (waiting for {expected_at})...")
+              except Exception as exc:
+                  print(f"Attempt {attempt}/12: probe error ({type(exc).__name__})")
+              time.sleep(10)
+
+          print(f"::warning::Live Pages CDN did not reflect {expected_at} within 120s; next scheduled cycle will self-heal if still behind.")
+          PY

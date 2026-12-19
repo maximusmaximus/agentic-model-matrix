@@ -16,8 +16,9 @@ and emits:
   - docs/ (GitHub Pages interactive dashboard + static API mirrors)
 
 Supports:
-  --allow-live-fetch   Probe public evaluation URLs for HTTP status, latency, and Last-Modified
-  --if-changed         Skip writing files when week_id, routing hash, and source headers are unchanged
+  --allow-live-fetch   Probe public evaluation URLs and fetch live Antigravity model catalog/releases
+  --sync-sources       Persist live-promoted model chains back into sources.yaml when validation passes
+  --if-changed         Skip writing files when week_id, routing hash, catalog hashes, and headers are unchanged
   --force              Always rewrite artifacts (overrides --if-changed)
   --trigger <name>     Record trigger source in history/stats (e.g., ci-schedule, workflow_dispatch, manual)
   --check              Verify existing artifacts match schema, policy, and site parity without rewriting
@@ -26,6 +27,7 @@ Supports:
 from __future__ import annotations
 
 import argparse
+import copy
 import datetime
 import hashlib
 import json
@@ -45,6 +47,7 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 import build_site  # noqa: E402
+import upstream_sync  # noqa: E402
 
 REQUIRED_STAGES = [
     "triage",
@@ -341,6 +344,41 @@ def compute_matrix_diff(
         routing_changed = True
         meaningful = True
 
+    # Detect live Antigravity catalog / release ledger updates
+    prev_cat = previous.get("upstream_catalog") or {}
+    curr_cat = current.get("upstream_catalog") or {}
+    if curr_cat.get("status") == "ok":
+        prev_latest = prev_cat.get("latest_versions") or {}
+        curr_latest = curr_cat.get("latest_versions") or {}
+        for key, label in [
+            ("model", "Antigravity latest model launch"),
+            ("app", "Antigravity App release"),
+            ("cli", "Antigravity CLI release"),
+        ]:
+            old_v = (prev_latest.get(key) or {}).get("version")
+            new_obj = curr_latest.get(key) or {}
+            new_v = new_obj.get("version")
+            new_d = new_obj.get("date")
+            if new_v and new_v != old_v:
+                date_part = f" ({new_d})" if new_d else ""
+                if old_v:
+                    changes.append(f"{label} updated: `{old_v}` -> `{new_v}`{date_part}")
+                else:
+                    changes.append(f"Synced {label}: `{new_v}`{date_part}")
+                meaningful = True
+
+        prev_feeds = prev_cat.get("feeds") or {}
+        curr_feeds = curr_cat.get("feeds") or {}
+        for fkey in ("releases_api", "models_catalog"):
+            old_fh = (prev_feeds.get(fkey) or {}).get("content_hash")
+            new_fh = (curr_feeds.get(fkey) or {}).get("content_hash")
+            if new_fh and new_fh != old_fh:
+                meaningful = True
+
+        for dep in curr_cat.get("deprecated_in_previous_matrix") or []:
+            changes.append(f"Upstream catalog notice: `{dep}` no longer listed in active Antigravity models.md")
+            meaningful = True
+
     if not changes:
         changes.append("Refreshed live source telemetry and dashboard (no routing policy changes).")
 
@@ -350,6 +388,7 @@ def compute_matrix_diff(
 def build_routing_matrix(
     sources_cfg: Dict[str, Any],
     allow_live_fetch: bool = False,
+    sync_catalog: bool = True,
     now: Optional[datetime.datetime] = None,
 ) -> Dict[str, Any]:
     dt = now or utc_now()
@@ -357,8 +396,25 @@ def build_routing_matrix(
     generated_at = utc_now_iso(dt)
 
     eval_sources = sources_cfg.get("evaluation_sources", [])
+    stages = copy.deepcopy(sources_cfg.get("stage_profiles", []))
+    upstream_catalog: Optional[Dict[str, Any]] = None
+
     if allow_live_fetch:
         source_status = probe_public_sources(eval_sources)
+        feeds_cfg = sources_cfg.get("upstream_catalog_feeds") or {}
+        releases_url = str(feeds_cfg.get("releases_api_url") or upstream_sync.DEFAULT_RELEASES_API_URL)
+        models_md_url = str(feeds_cfg.get("models_md_url") or upstream_sync.DEFAULT_MODELS_MD_URL)
+        upstream_catalog = upstream_sync.fetch_upstream_catalog(
+            releases_url=releases_url,
+            models_md_url=models_md_url,
+        )
+        if sync_catalog and upstream_catalog.get("status") == "ok":
+            synced_stages, sync_actions, deprecated = upstream_sync.sync_stages_with_catalog(
+                stages, upstream_catalog
+            )
+            stages = synced_stages
+            upstream_catalog["auto_sync_actions"] = sync_actions
+            upstream_catalog["deprecated_in_previous_matrix"] = deprecated
     else:
         source_status = [
             {
@@ -396,8 +452,10 @@ def build_routing_matrix(
             "quota_fallback_enabled": True,
         },
         "evaluation_sources": source_status,
-        "stages": sources_cfg.get("stage_profiles", []),
+        "stages": stages,
     }
+    if upstream_catalog is not None:
+        matrix["upstream_catalog"] = upstream_catalog
     matrix["content_hash"] = compute_content_hash(matrix)
     return matrix
 
@@ -522,6 +580,8 @@ def compute_stats_and_history(
         },
         "source_health": sources,
     }
+    if matrix.get("upstream_catalog"):
+        stats_doc["upstream_catalog"] = matrix["upstream_catalog"]
 
     history_doc = {
         "schema_version": matrix["schema_version"],
@@ -552,6 +612,23 @@ def render_best_practices_md(matrix: Dict[str, Any]) -> str:
         f"- **Evaluation Sources:** `{healthy}/{total_src}` healthy (avg probe latency `{lat_str}`)",
         "- **Governance:** PR-merge gated (`requires_pr_merge: true`) — CI validates security, schema, tests, and site parity before merge.",
         "- **App Build Policy:** **Stage 5 (`app_build`) is strictly pinned to Gemini models running on Antigravity (`agy`)** with an ordered quota fallback chain.",
+    ]
+    cat = matrix.get("upstream_catalog") or {}
+    if cat.get("status") == "ok":
+        lv = cat.get("latest_versions") or {}
+        m_latest = lv.get("model") or {}
+        a_latest = lv.get("app") or {}
+        c_latest = lv.get("cli") or {}
+        parts = []
+        if m_latest.get("version"):
+            parts.append(f"latest model `{m_latest['version']}` ({m_latest.get('date', '')})")
+        if a_latest.get("version"):
+            parts.append(f"App `v{a_latest['version']}`")
+        if c_latest.get("version"):
+            parts.append(f"CLI `v{c_latest['version']}`")
+        if parts:
+            lines.append(f"- **Live Antigravity Catalog Sync:** {', '.join(parts)} (`{cat.get('active_models_count', 0)}` active models)")
+    lines.extend([
         "",
         "---",
         "",
@@ -559,7 +636,7 @@ def render_best_practices_md(matrix: Dict[str, Any]) -> str:
         "",
         "| Stage | Phase | Primary Model | Effort | `agy` Mode | Ordered Fallback Chain |",
         "| --- | --- | --- | --- | --- | --- |",
-    ]
+    ])
 
     for s in matrix["stages"]:
         chain_fmt = " → ".join(f"`{m}`" for m in s["fallback_chain"])
@@ -666,6 +743,22 @@ def render_llms_txt(matrix: Dict[str, Any]) -> str:
         f"- Last Updated (UTC): {matrix['generated_at']}",
         f"- Content Hash: {matrix.get('content_hash', '')}",
         f"- Live Dashboard: {pages}",
+    ]
+    cat = matrix.get("upstream_catalog") or {}
+    if cat.get("status") == "ok":
+        lv = cat.get("latest_versions") or {}
+        m_latest = lv.get("model") or {}
+        a_latest = lv.get("app") or {}
+        c_latest = lv.get("cli") or {}
+        if m_latest.get("version"):
+            lines.append(
+                f"- Latest Upstream Model Launch: {m_latest['version']} ({m_latest.get('date', '')})"
+            )
+        if a_latest.get("version") or c_latest.get("version"):
+            lines.append(
+                f"- Antigravity Platform Versions: App v{a_latest.get('version', 'n/a')} · CLI v{c_latest.get('version', 'n/a')}"
+            )
+    lines.extend([
         "",
         "## Primary Machine Endpoints (GitHub Pages — CORS enabled)",
         f"- [Routing Matrix JSON]({pages}routing.json): Authoritative 6-stage model selection, effort, CLI modes, and ordered fallback chains.",
@@ -683,7 +776,7 @@ def render_llms_txt(matrix: Dict[str, Any]) -> str:
         f"- {raw_base}BEST_PRACTICES.md",
         "",
         "## Active Stage Summary",
-    ]
+    ])
     for s in matrix.get("stages", []):
         chain = " -> ".join(s["fallback_chain"])
         lines.append(
@@ -706,10 +799,24 @@ def render_readme_live_block(
     lines = [
         README_START_MARKER,
         f"> **Last Updated:** `{matrix['generated_at']}` · **Week:** `{matrix['week_id']}` · **Sources:** `{health_txt}` (avg `{lat_txt}`) · **CI Runs:** `{metrics['total_recorded_runs']}` · **Hash:** `{matrix['content_hash'][:12]}`",
+    ]
+    cat = matrix.get("upstream_catalog") or {}
+    if cat.get("status") == "ok":
+        lv = cat.get("latest_versions") or {}
+        m_latest = lv.get("model") or {}
+        a_latest = lv.get("app") or {}
+        c_latest = lv.get("cli") or {}
+        if m_latest.get("version"):
+            lines.append(
+                f"> **Live Antigravity Sync:** Latest Launch `{m_latest['version']}` ({m_latest.get('date', '')}) · "
+                f"App `v{a_latest.get('version', 'n/a')}` · CLI `v{c_latest.get('version', 'n/a')}` · "
+                f"`{cat.get('active_models_count', 0)}` active models tracked"
+            )
+    lines.extend([
         "",
         "| Stage | Phase | Primary Model | Effort | `agy` Mode | Fallback Chain |",
         "| --- | --- | --- | --- | --- | --- |",
-    ]
+    ])
     for s in matrix["stages"]:
         lock = " 🔒" if s["id"] == "app_build" else ""
         chain = " → ".join(f"`{m}`" for m in s["fallback_chain"])
@@ -819,8 +926,10 @@ def main() -> int:
         description="Generate or verify weekly best-practices, model routing matrix, stats, changelog, and GitHub Pages."
     )
     parser.add_argument("--root", default=".", help="Repository root containing sources.yaml")
-    parser.add_argument("--allow-live-fetch", action="store_true", help="Probe public evaluation URLs during generation")
-    parser.add_argument("--if-changed", action="store_true", help="Skip rewriting if week_id, routing hash, and source headers are unchanged")
+    parser.add_argument("--allow-live-fetch", action="store_true", help="Probe public evaluation URLs and fetch live Antigravity model catalog")
+    parser.add_argument("--sync-sources", action="store_true", help="Persist auto-promoted stage model chains back into sources.yaml")
+    parser.add_argument("--no-catalog-sync", action="store_true", help="Disable live stage model auto-promotion during --allow-live-fetch")
+    parser.add_argument("--if-changed", action="store_true", help="Skip rewriting if week_id, routing hash, catalog hashes, and source headers are unchanged")
     parser.add_argument("--force", action="store_true", help="Force regeneration even when --if-changed is set")
     parser.add_argument("--trigger", default="manual", help="Trigger label recorded in stats/history")
     parser.add_argument("--check", action="store_true", help="Verify existing artifacts match schema, policy, and site parity without rewriting")
@@ -858,11 +967,15 @@ def main() -> int:
     existing_history = json.loads(history_path.read_text(encoding="utf-8")) if history_path.exists() else None
 
     sources_cfg = load_sources(sources_path)
-    matrix = build_routing_matrix(sources_cfg, allow_live_fetch=args.allow_live_fetch)
+    matrix = build_routing_matrix(
+        sources_cfg,
+        allow_live_fetch=args.allow_live_fetch,
+        sync_catalog=not args.no_catalog_sync,
+    )
 
     changes, routing_changed, meaningful = compute_matrix_diff(previous_matrix, matrix)
     if args.if_changed and not args.force and not meaningful:
-        print("NO_CHANGES: week_id, routing hash, and upstream source headers are unchanged.")
+        print("NO_CHANGES: week_id, routing hash, catalog hashes, and upstream source headers are unchanged.")
         return 0
 
     stats_doc, history_doc = compute_stats_and_history(
@@ -880,6 +993,16 @@ def main() -> int:
         for err in errs:
             print(f"  - {err}", file=sys.stderr)
         return 1
+
+    if args.sync_sources and args.allow_live_fetch and not args.no_catalog_sync:
+        cat_actions = (matrix.get("upstream_catalog") or {}).get("auto_sync_actions") or []
+        if cat_actions or sources_cfg.get("stage_profiles") != matrix["stages"]:
+            updated_sources = copy.deepcopy(sources_cfg)
+            updated_sources["stage_profiles"] = matrix["stages"]
+            _write_lf(
+                sources_path,
+                yaml.safe_dump(updated_sources, sort_keys=False, allow_unicode=True, width=120),
+            )
 
     _write_lf(routing_path, json.dumps(matrix, indent=2, ensure_ascii=False) + "\n")
     _write_lf(stats_path, json.dumps(stats_doc, indent=2, ensure_ascii=False) + "\n")
