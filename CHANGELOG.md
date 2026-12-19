@@ -2,8 +2,23 @@
 
 Automated ledger of every matrix update, routing diff, and live source probe recorded by CI.
 
-- **Last Updated (UTC):** `2026-12-19T11:09:56Z`
-- **Recorded Runs:** `31` (retained up to `52`)
+- **Last Updated (UTC):** `2026-12-19T20:55:21Z`
+- **Recorded Runs:** `32` (retained up to `52`)
+
+## 2026-12-19T20:55:21Z — `2026-W51` (routing change)
+
+- **Trigger:** `manual` | **Hash:** `1061aa9c5e5a` | **Sources:** `8/8 healthy, avg 121 ms`
+- Stage `triage` primary model: `gemini-4-hydrogen-high` -> `gemini-helium-high`
+- Stage `app_build` fallback chain updated (6 models)
+- Stage `app_build` best practices refined (5 guidelines)
+- Stage `qa_deploy` fallback chain updated (4 models)
+- Added evaluation source `antigravity-releases-api` (https://antigravity.google/api/releases.json)
+- Added evaluation source `antigravity-models-catalog` (https://antigravity.google/docs/models.md)
+- Upstream update detected on `antigravity-docs` (Last-Modified: Sat, 19 Dec 2026 07:26:31 GMT)
+- Upstream update detected on `antigravity-changelog` (Last-Modified: Sat, 19 Dec 2026 07:26:30 GMT)
+- Synced Antigravity latest model launch: `gemini-helium` (2026-12-18)
+- Synced Antigravity App release: `2.42.0` (2026-12-17)
+- Synced Antigravity CLI release: `1.5.30` (2026-12-12)
 
 ## 2026-12-19T11:09:56Z — `2026-W51` (telemetry refresh)
 

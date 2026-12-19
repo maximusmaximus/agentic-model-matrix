@@ -1,36 +1,43 @@
 {
   "schema_version": "1.1.0",
   "week_id": "2026-W51",
-  "generated_at": "2026-12-19T11:09:56Z",
-  "content_hash": "b30ad13b11b4c37fadc4c9feb2a8441a83204651320eaa3d866424443cf2d9f8",
+  "generated_at": "2026-12-19T20:55:21Z",
+  "content_hash": "1061aa9c5e5a3444c50ce1e0abf144a8c91bee35e42a557244a7b1d3f5fd0c13",
   "repository": "maximusmaximus/agentic-model-matrix",
   "pages_url": "https://maximusmaximus.github.io/agentic-model-matrix/",
   "last_update": {
-    "timestamp": "2026-12-19T11:09:56Z",
+    "timestamp": "2026-12-19T20:55:21Z",
     "week_id": "2026-W51",
-    "trigger": "ci-schedule",
-    "routing_changed": false,
-    "diff_count": 4,
+    "trigger": "manual",
+    "routing_changed": true,
+    "diff_count": 11,
     "changes": [
-      "Upstream update detected on `antigravity-docs` (Last-Modified: Sat, 19 Dec 2026 06:32:39 GMT)",
-      "Upstream update detected on `antigravity-changelog` (Last-Modified: Sat, 19 Dec 2026 06:32:38 GMT)",
-      "Upstream update detected on `swe-bench-verified` (Last-Modified: Fri, 18 Dec 2026 23:27:36 GMT)",
-      "Upstream update detected on `livebench-coding` (Last-Modified: Fri, 18 Dec 2026 18:39:59 GMT)"
+      "Stage `triage` primary model: `gemini-4-hydrogen-high` -> `gemini-helium-high`",
+      "Stage `app_build` fallback chain updated (6 models)",
+      "Stage `app_build` best practices refined (5 guidelines)",
+      "Stage `qa_deploy` fallback chain updated (4 models)",
+      "Added evaluation source `antigravity-releases-api` (https://antigravity.google/api/releases.json)",
+      "Added evaluation source `antigravity-models-catalog` (https://antigravity.google/docs/models.md)",
+      "Upstream update detected on `antigravity-docs` (Last-Modified: Sat, 19 Dec 2026 07:26:31 GMT)",
+      "Upstream update detected on `antigravity-changelog` (Last-Modified: Sat, 19 Dec 2026 07:26:30 GMT)",
+      "Synced Antigravity latest model launch: `gemini-helium` (2026-12-18)",
+      "Synced Antigravity App release: `2.42.0` (2026-12-17)",
+      "Synced Antigravity CLI release: `1.5.30` (2026-12-12)"
     ]
   },
   "metrics": {
     "stages_count": 6,
-    "unique_models_count": 9,
-    "total_fallback_slots": 20,
+    "unique_models_count": 10,
+    "total_fallback_slots": 23,
     "best_practices_count": 20,
-    "sources_total": 6,
-    "sources_healthy": 6,
+    "sources_total": 8,
+    "sources_healthy": 8,
     "sources_health_pct": 100.0,
-    "avg_source_latency_ms": 192.1,
-    "total_recorded_runs": 31,
+    "avg_source_latency_ms": 121.0,
+    "total_recorded_runs": 32,
     "stage5_pinned_to_gemini": true,
-    "total_routing_changes": 2,
-    "last_model_change_at": "2026-11-19T15:56:02Z"
+    "total_routing_changes": 3,
+    "last_model_change_at": "2026-12-19T20:55:21Z"
   },
   "model_distribution": {
     "unique_models": [
@@ -42,10 +49,11 @@
       "gemini-4-hydrogen-high",
       "gemini-4-neon-high",
       "gemini-4-neon-medium",
-      "gemini-4-neon-xhigh"
+      "gemini-4-neon-xhigh",
+      "gemini-helium-high"
     ],
     "primary_models": {
-      "gemini-4-hydrogen-high": 1,
+      "gemini-helium-high": 1,
       "gemini-4-neon-high": 3,
       "claude-opus-5-5-high": 1,
       "gemini-4-neon-xhigh": 1
@@ -55,7 +63,7 @@
       "claude": 1
     },
     "family_slot_counts": {
-      "gemini": 16,
+      "gemini": 19,
       "claude": 4
     }
   },
@@ -65,10 +73,34 @@
     "provider": "antigravity",
     "model_family": "gemini",
     "primary_model": "gemini-4-neon-xhigh",
-    "fallback_depth": 5,
+    "fallback_depth": 6,
     "all_gemini": true
   },
   "source_health": [
+    {
+      "id": "antigravity-releases-api",
+      "kind": "platform_api",
+      "url": "https://antigravity.google/api/releases.json",
+      "notes": "Official structured JSON release ledger for Antigravity model launches, App, CLI, and SDK versions",
+      "status": "http_200",
+      "http_status": 200,
+      "healthy": true,
+      "latency_ms": 125.0,
+      "last_modified": "Sat, 19 Dec 2026 07:26:25 GMT",
+      "checked_at": "2026-12-19T20:55:21Z"
+    },
+    {
+      "id": "antigravity-models-catalog",
+      "kind": "model_catalog",
+      "url": "https://antigravity.google/docs/models.md",
+      "notes": "Official Markdown catalog of active reasoning models, thinking levels (xhigh), plan tiers, and Orchestrator roles",
+      "status": "http_200",
+      "http_status": 200,
+      "healthy": true,
+      "latency_ms": 93.0,
+      "last_modified": "Sat, 19 Dec 2026 07:26:29 GMT",
+      "checked_at": "2026-12-19T20:55:21Z"
+    },
     {
       "id": "antigravity-docs",
       "kind": "platform_docs",
@@ -77,9 +109,9 @@
       "status": "http_200",
       "http_status": 200,
       "healthy": true,
-      "latency_ms": 292.5,
-      "last_modified": "Sat, 19 Dec 2026 06:32:39 GMT",
-      "checked_at": "2026-12-19T11:09:56Z"
+      "latency_ms": 172.0,
+      "last_modified": "Sat, 19 Dec 2026 07:26:31 GMT",
+      "checked_at": "2026-12-19T20:55:21Z"
     },
     {
       "id": "antigravity-changelog",
@@ -89,9 +121,9 @@
       "status": "http_200",
       "http_status": 200,
       "healthy": true,
-      "latency_ms": 229.0,
-      "last_modified": "Sat, 19 Dec 2026 06:32:38 GMT",
-      "checked_at": "2026-12-19T11:09:56Z"
+      "latency_ms": 156.0,
+      "last_modified": "Sat, 19 Dec 2026 07:26:30 GMT",
+      "checked_at": "2026-12-19T20:55:21Z"
     },
     {
       "id": "arena-coding",
@@ -101,9 +133,9 @@
       "status": "http_200",
       "http_status": 200,
       "healthy": true,
-      "latency_ms": 214.1,
+      "latency_ms": 125.0,
       "last_modified": null,
-      "checked_at": "2026-12-19T11:09:56Z"
+      "checked_at": "2026-12-19T20:55:21Z"
     },
     {
       "id": "swe-bench-verified",
@@ -113,9 +145,9 @@
       "status": "http_200",
       "http_status": 200,
       "healthy": true,
-      "latency_ms": 134.9,
+      "latency_ms": 141.0,
       "last_modified": "Fri, 18 Dec 2026 23:27:36 GMT",
-      "checked_at": "2026-12-19T11:09:56Z"
+      "checked_at": "2026-12-19T20:55:21Z"
     },
     {
       "id": "livebench-coding",
@@ -125,9 +157,9 @@
       "status": "http_200",
       "http_status": 200,
       "healthy": true,
-      "latency_ms": 197.0,
+      "latency_ms": 63.0,
       "last_modified": "Fri, 18 Dec 2026 18:39:59 GMT",
-      "checked_at": "2026-12-19T11:09:56Z"
+      "checked_at": "2026-12-19T20:55:21Z"
     },
     {
       "id": "cloudflare-workers-docs",
@@ -137,9 +169,362 @@
       "status": "http_200",
       "http_status": 200,
       "healthy": true,
-      "latency_ms": 85.0,
+      "latency_ms": 93.0,
       "last_modified": null,
-      "checked_at": "2026-12-19T11:09:56Z"
+      "checked_at": "2026-12-19T20:55:21Z"
     }
-  ]
+  ],
+  "upstream_catalog": {
+    "provider": "antigravity",
+    "status": "ok",
+    "errors": [],
+    "feeds": {
+      "releases_api": {
+        "url": "https://antigravity.google/api/releases.json",
+        "http_status": 200,
+        "latency_ms": 141.0,
+        "content_hash": "sha256:4c6e93c23859eb7c1c0c0b97b168fccebb729faf7dd9e1e96ba681e9f48042be"
+      },
+      "models_catalog": {
+        "url": "https://antigravity.google/docs/models.md",
+        "http_status": 200,
+        "latency_ms": 109.0,
+        "content_hash": "b462016cf12acb22"
+      }
+    },
+    "latest_versions": {
+      "model": {
+        "version": "gemini-helium",
+        "date": "2026-12-18"
+      },
+      "app": {
+        "version": "2.42.0",
+        "date": "2026-12-17"
+      },
+      "cli": {
+        "version": "1.5.30",
+        "date": "2026-12-12"
+      }
+    },
+    "active_models_count": 11,
+    "active_models": [
+      {
+        "id": "gemini-4-neon",
+        "display_name": "Gemini Neon",
+        "family": "gemini",
+        "plans": {
+          "free_plus": false,
+          "pro": true,
+          "ultra": true,
+          "enterprise": true
+        },
+        "broadly_available": true,
+        "release_date": "2026-11-18",
+        "supports_xhigh": true,
+        "roles": [
+          "planner",
+          "executor"
+        ],
+        "table_order": 1
+      },
+      {
+        "id": "gemini-4-carbon",
+        "display_name": "Gemini Carbon",
+        "family": "gemini",
+        "plans": {
+          "free_plus": false,
+          "pro": true,
+          "ultra": true,
+          "enterprise": true
+        },
+        "broadly_available": true,
+        "release_date": "2026-11-10",
+        "supports_xhigh": false,
+        "roles": [
+          "planner"
+        ],
+        "table_order": 2
+      },
+      {
+        "id": "gemini-helium",
+        "display_name": "Gemini Helium",
+        "family": "gemini",
+        "plans": {
+          "free_plus": true,
+          "pro": true,
+          "ultra": true,
+          "enterprise": true
+        },
+        "broadly_available": true,
+        "release_date": "2026-12-18",
+        "supports_xhigh": true,
+        "roles": [
+          "executor"
+        ],
+        "table_order": 3
+      },
+      {
+        "id": "gemini-4-hydrogen",
+        "display_name": "Gemini Hydrogen",
+        "family": "gemini",
+        "plans": {
+          "free_plus": true,
+          "pro": true,
+          "ultra": true,
+          "enterprise": true
+        },
+        "broadly_available": true,
+        "release_date": "2026-11-12",
+        "supports_xhigh": true,
+        "roles": [
+          "executor"
+        ],
+        "table_order": 4
+      },
+      {
+        "id": "gemini-4-argon",
+        "display_name": "Gemini Argon",
+        "family": "gemini",
+        "plans": {
+          "free_plus": false,
+          "pro": false,
+          "ultra": false,
+          "enterprise": true
+        },
+        "broadly_available": false,
+        "release_date": "2026-10-13",
+        "supports_xhigh": false,
+        "roles": [],
+        "table_order": 6
+      },
+      {
+        "id": "gemini-3.8-flash",
+        "display_name": "Gemini 3.8 Flash",
+        "family": "gemini",
+        "plans": {
+          "free_plus": false,
+          "pro": false,
+          "ultra": false,
+          "enterprise": true
+        },
+        "broadly_available": false,
+        "release_date": "2026-09-02",
+        "supports_xhigh": false,
+        "roles": [],
+        "table_order": 7
+      },
+      {
+        "id": "gemini-3.7-flash",
+        "display_name": "Gemini 3.7 Flash",
+        "family": "gemini",
+        "plans": {
+          "free_plus": false,
+          "pro": false,
+          "ultra": false,
+          "enterprise": true
+        },
+        "broadly_available": false,
+        "release_date": "2026-08-13",
+        "supports_xhigh": false,
+        "roles": [],
+        "table_order": 8
+      },
+      {
+        "id": "gemini-3.6-flash",
+        "display_name": "Gemini 3.6 Flash",
+        "family": "gemini",
+        "plans": {
+          "free_plus": false,
+          "pro": false,
+          "ultra": false,
+          "enterprise": true
+        },
+        "broadly_available": false,
+        "release_date": "2026-07-21",
+        "supports_xhigh": false,
+        "roles": [],
+        "table_order": 9
+      },
+      {
+        "id": "gemini-3.1-pro",
+        "display_name": "Gemini 3.1 Pro",
+        "family": "gemini",
+        "plans": {
+          "free_plus": false,
+          "pro": false,
+          "ultra": false,
+          "enterprise": true
+        },
+        "broadly_available": false,
+        "release_date": "2026-02-19",
+        "supports_xhigh": false,
+        "roles": [],
+        "table_order": 10
+      },
+      {
+        "id": "claude-sonnet-5-5",
+        "display_name": "Claude Sonnet 5.5 (thinking)",
+        "family": "claude",
+        "plans": {
+          "free_plus": false,
+          "pro": true,
+          "ultra": true,
+          "enterprise": true
+        },
+        "broadly_available": true,
+        "release_date": null,
+        "supports_xhigh": false,
+        "roles": [
+          "executor"
+        ],
+        "table_order": 11
+      },
+      {
+        "id": "claude-opus-5-5",
+        "display_name": "Claude Opus 5.5 (thinking)",
+        "family": "claude",
+        "plans": {
+          "free_plus": false,
+          "pro": true,
+          "ultra": true,
+          "enterprise": true
+        },
+        "broadly_available": true,
+        "release_date": null,
+        "supports_xhigh": false,
+        "roles": [
+          "planner"
+        ],
+        "table_order": 12
+      }
+    ],
+    "orchestrator": {
+      "planners": [
+        "gemini-4-neon",
+        "gemini-4-carbon",
+        "claude-opus-5-5"
+      ],
+      "executors": [
+        "gemini-helium",
+        "gemini-4-hydrogen",
+        "gemini-4-neon",
+        "claude-sonnet-5-5"
+      ]
+    },
+    "xhigh_models": [
+      "gemini-4-hydrogen",
+      "gemini-4-neon",
+      "gemini-helium"
+    ],
+    "recent_model_launches": [
+      {
+        "id": "gemini-helium",
+        "name": "Gemini Helium",
+        "date": "2026-12-18",
+        "summary": "Gemini Helium is now available across all plans, including Gemini for business accounts, with four thinking levels (Low, Medium, High default, and Extra), faster focused execution, upgraded parallel subagent performance, and Orchestrator executor support.",
+        "surfaces": [
+          "hub",
+          "cli",
+          "extensions",
+          "ide"
+        ],
+        "link": "/blog/gemini-helium-in-google-antigravity"
+      },
+      {
+        "id": "gemini-4-neon",
+        "name": "Gemini 4 Neon",
+        "date": "2026-11-18",
+        "summary": "Gemini 4 Neon is now available on Google AI Ultra, Google AI Pro, and Gemini Enterprise, and it's the default model if you haven't chosen one, with four thinking levels and Orchestrator (Neon) for planning with Gemini 4 Neon and implementing with Gemini 4 Hydrogen.",
+        "surfaces": [
+          "hub",
+          "cli",
+          "extensions",
+          "ide"
+        ],
+        "link": "/blog/gemini-4-neon-in-google-antigravity"
+      },
+      {
+        "id": "gemini-4-hydrogen",
+        "name": "Gemini 4 Hydrogen",
+        "date": "2026-11-12",
+        "summary": "Gemini 4 Hydrogen brings fast, dependable coding and agentic execution across four reasoning effort levels, alongside Orchestrator for dynamic multi-model planning and execution with Gemini 4 Carbon.",
+        "surfaces": [
+          "hub",
+          "cli",
+          "extensions",
+          "ide"
+        ],
+        "link": "/blog/gemini-4-hydrogen-in-google-antigravity"
+      },
+      {
+        "id": "gemini-4-carbon",
+        "name": "Gemini 4 Carbon",
+        "date": "2026-11-10",
+        "summary": "Gemini 4 Carbon is our strongest model for long-horizon software engineering, knowledge work, scientific discovery, and cybersecurity.",
+        "surfaces": [
+          "hub",
+          "cli",
+          "extensions",
+          "ide"
+        ],
+        "link": "/blog/gemini-4-carbon-in-google-antigravity"
+      },
+      {
+        "id": "gemini-4-argon",
+        "name": "Gemini 4 Argon",
+        "date": "2026-10-13",
+        "summary": "Gemini 4 Argon is built for the most complex software engineering and knowledge work.",
+        "surfaces": [
+          "hub",
+          "cli",
+          "extensions",
+          "ide"
+        ],
+        "link": "/blog/gemini-4-argon-in-google-antigravity"
+      },
+      {
+        "id": "gemini-3.8-flash",
+        "name": "Gemini 3.8 Flash",
+        "date": "2026-09-02",
+        "summary": "Gemini 3.8 Flash builds on 3.7 Flash as an everyday model for agentic development, with thinking levels that trade reasoning depth for lower latency.",
+        "surfaces": [
+          "hub",
+          "cli",
+          "extensions",
+          "sdk"
+        ],
+        "link": "/blog/gemini-3-8-flash-in-google-antigravity"
+      },
+      {
+        "id": "gemini-3.7-flash",
+        "name": "Gemini 3.7 Flash",
+        "date": "2026-08-13",
+        "summary": "Gemini 3.7 Flash plans multi-step work and tool calls more carefully than 3.6 Flash, with gains in first-pass code accuracy and web development.",
+        "surfaces": [
+          "hub",
+          "cli",
+          "sdk"
+        ],
+        "link": "/blog/gemini-3-7-flash-in-google-antigravity"
+      },
+      {
+        "id": "gemini-3.6-flash",
+        "name": "Gemini 3.6 Flash",
+        "date": "2026-07-21",
+        "summary": "Gemini 3.6 Flash improves coding, knowledge work, and multimodal tasks over 3.5 Flash while using up to 17% fewer tokens at a lower cost per token.",
+        "surfaces": [
+          "hub",
+          "cli",
+          "sdk"
+        ],
+        "link": "/blog/gemini-3-6-flash-in-google-antigravity"
+      }
+    ],
+    "deprecated_in_previous_matrix": [],
+    "auto_sync_actions": [
+      "Auto-synced stage `triage` primary model from live Antigravity catalog: `gemini-4-hydrogen-high` -> `gemini-helium-high`",
+      "Auto-synced stage `app_build` fallback chain from live catalog (added `gemini-helium-high`)",
+      "Auto-synced stage `qa_deploy` fallback chain from live catalog (added `gemini-helium-high`)"
+    ]
+  }
 }

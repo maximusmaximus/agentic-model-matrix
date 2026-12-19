@@ -2,11 +2,12 @@
 
 - **Week:** `2026-W51`
 - **Schema Version:** `1.1.0`
-- **Generated At (UTC):** `2026-12-19T11:09:56Z`
-- **Content Hash:** `b30ad13b11b4`
-- **Evaluation Sources:** `6/6` healthy (avg probe latency `192 ms`)
+- **Generated At (UTC):** `2026-12-19T20:55:21Z`
+- **Content Hash:** `1061aa9c5e5a`
+- **Evaluation Sources:** `8/8` healthy (avg probe latency `121 ms`)
 - **Governance:** PR-merge gated (`requires_pr_merge: true`) — CI validates security, schema, tests, and site parity before merge.
 - **App Build Policy:** **Stage 5 (`app_build`) is strictly pinned to Gemini models running on Antigravity (`agy`)** with an ordered quota fallback chain.
+- **Live Antigravity Catalog Sync:** latest model `gemini-helium` (2026-12-18), App `v2.42.0`, CLI `v1.5.30` (`11` active models)
 
 ---
 
@@ -14,12 +15,12 @@
 
 | Stage | Phase | Primary Model | Effort | `agy` Mode | Ordered Fallback Chain |
 | --- | --- | --- | --- | --- | --- |
-| 1. `triage` | Transcript Triage & Signal Classification | `gemini-4-hydrogen-high` | `medium` | `plan` | `gemini-4-hydrogen-high` → `gemini-4-neon-medium` → `gemini-3.8-flash-high` |
+| 1. `triage` | Transcript Triage & Signal Classification | `gemini-helium-high` | `medium` | `plan` | `gemini-helium-high` → `gemini-4-hydrogen-high` → `gemini-4-neon-medium` → `gemini-3.8-flash-high` |
 | 2. `research` | Deep Research & Technical Tradeoff Synthesis | `gemini-4-neon-high` | `high` | `plan` | `gemini-4-neon-high` → `gemini-4-carbon-high` → `claude-sonnet-5-5-high` |
 | 3. `consensus_specs` | Consensus Promotion & Requirements Specification | `gemini-4-neon-high` | `high` | `plan` | `gemini-4-neon-high` → `claude-sonnet-5-5-high` → `gemini-4-carbon-high` |
 | 4. `architecture` | System Architecture & Edge/Storage Blueprint | `claude-opus-5-5-high` | `high` | `plan` | `claude-opus-5-5-high` → `gemini-4-carbon-high` → `gemini-4-neon-xhigh` |
-| 5. `app_build` | Full-Stack Web App Implementation (Gemini on Antigravity) | `gemini-4-neon-xhigh` | `xhigh` | `accept-edits` | `gemini-4-neon-xhigh` → `gemini-4-carbon-high` → `gemini-4-neon-high` → `gemini-4-hydrogen-high` → `gemini-4-argon-high` |
-| 6. `qa_deploy` | Verification, Security Scan & Cloudflare Deployment | `gemini-4-neon-high` | `high` | `accept-edits` | `gemini-4-neon-high` → `gemini-4-hydrogen-high` → `claude-sonnet-5-5-high` |
+| 5. `app_build` | Full-Stack Web App Implementation (Gemini on Antigravity) | `gemini-4-neon-xhigh` | `xhigh` | `accept-edits` | `gemini-4-neon-xhigh` → `gemini-4-carbon-high` → `gemini-4-neon-high` → `gemini-helium-high` → `gemini-4-hydrogen-high` → `gemini-4-argon-high` |
+| 6. `qa_deploy` | Verification, Security Scan & Cloudflare Deployment | `gemini-4-neon-high` | `high` | `accept-edits` | `gemini-4-neon-high` → `gemini-helium-high` → `gemini-4-hydrogen-high` → `claude-sonnet-5-5-high` |
 
 ---
 
@@ -27,8 +28,8 @@
 
 ### 1. Transcript Triage & Signal Classification (`triage`)
 
-- **Primary Provider / Model:** `antigravity` / `gemini-4-hydrogen-high` (`effort=medium`, `mode=plan`)
-- **Fallback Chain:** `gemini-4-hydrogen-high`, `gemini-4-neon-medium`, `gemini-3.8-flash-high`
+- **Primary Provider / Model:** `antigravity` / `gemini-helium-high` (`effort=medium`, `mode=plan`)
+- **Fallback Chain:** `gemini-helium-high`, `gemini-4-hydrogen-high`, `gemini-4-neon-medium`, `gemini-3.8-flash-high`
 
 **Selection Criteria:**
 - High-speed, low-cost long-context speaker diarization fidelity
@@ -89,7 +90,7 @@
 
 - **Primary Provider / Model:** `antigravity` / `gemini-4-neon-xhigh` (`effort=xhigh`, `mode=accept-edits`)
 - **Hard Constraint:** Must use **Gemini models on Antigravity**. On quota/capacity exhaustion, step down along `fallback_chain` while keeping the same Antigravity `--conversation` ID.
-- **Fallback Chain:** `gemini-4-neon-xhigh`, `gemini-4-carbon-high`, `gemini-4-neon-high`, `gemini-4-hydrogen-high`, `gemini-4-argon-high`
+- **Fallback Chain:** `gemini-4-neon-xhigh`, `gemini-4-carbon-high`, `gemini-4-neon-high`, `gemini-helium-high`, `gemini-4-hydrogen-high`, `gemini-4-argon-high`
 
 **Selection Criteria:**
 - Pinned strictly to Gemini models on Antigravity per platform policy
@@ -98,7 +99,7 @@
 
 **Coding & Workflow Best Practices:**
 - Scaffold against golden templates (Next.js App Router + TypeScript + Tailwind + Cloudflare Workers/R2, or FastAPI + React/Vite when Python is constrained).
-- Pair Gemini 4 Neon as planner with parallel Gemini 4 Hydrogen subagents via Antigravity Orchestrator for multi-file feature slices.
+- Pair Gemini 4 Neon as planner with parallel Gemini Helium / Gemini 4 Hydrogen subagents via Antigravity Orchestrator for multi-file feature slices.
 - Keep each feature vertical end-to-end: schema, API route, UI state, error state, and automated test.
 - If a Gemini tier hits a 5-hour or weekly quota limit mid-run, step down cleanly along `fallback_chain` while preserving the Antigravity conversation ID.
 - Never embed placeholder stubs for in-scope features or commit credentials, local paths, or private network names.
@@ -106,7 +107,7 @@
 ### 6. Verification, Security Scan & Cloudflare Deployment (`qa_deploy`)
 
 - **Primary Provider / Model:** `antigravity` / `gemini-4-neon-high` (`effort=high`, `mode=accept-edits`)
-- **Fallback Chain:** `gemini-4-neon-high`, `gemini-4-hydrogen-high`, `claude-sonnet-5-5-high`
+- **Fallback Chain:** `gemini-4-neon-high`, `gemini-helium-high`, `gemini-4-hydrogen-high`, `claude-sonnet-5-5-high`
 
 **Selection Criteria:**
 - Fast automated build, lint, typecheck, and headless smoke-test execution
@@ -131,9 +132,11 @@
 
 | Source ID | Kind | URL | Status | Latency | Last-Modified |
 | --- | --- | --- | --- | --- | --- |
-| `antigravity-docs` | `platform_docs` | https://antigravity.google/docs | `http_200` | `292 ms` | `Sat, 19 Dec 2026 06:32:39 GMT` |
-| `antigravity-changelog` | `platform_changelog` | https://antigravity.google/changelog | `http_200` | `229 ms` | `Sat, 19 Dec 2026 06:32:38 GMT` |
-| `arena-coding` | `public_leaderboard` | https://arena.ai/ | `http_200` | `214 ms` | — |
-| `swe-bench-verified` | `public_benchmark` | https://www.swebench.com/ | `http_200` | `135 ms` | `Fri, 18 Dec 2026 23:27:36 GMT` |
-| `livebench-coding` | `public_benchmark` | https://livebench.ai/ | `http_200` | `197 ms` | `Fri, 18 Dec 2026 18:39:59 GMT` |
-| `cloudflare-workers-docs` | `runtime_docs` | https://developers.cloudflare.com/workers/ | `http_200` | `85 ms` | — |
+| `antigravity-releases-api` | `platform_api` | https://antigravity.google/api/releases.json | `http_200` | `125 ms` | `Sat, 19 Dec 2026 07:26:25 GMT` |
+| `antigravity-models-catalog` | `model_catalog` | https://antigravity.google/docs/models.md | `http_200` | `93 ms` | `Sat, 19 Dec 2026 07:26:29 GMT` |
+| `antigravity-docs` | `platform_docs` | https://antigravity.google/docs | `http_200` | `172 ms` | `Sat, 19 Dec 2026 07:26:31 GMT` |
+| `antigravity-changelog` | `platform_changelog` | https://antigravity.google/changelog | `http_200` | `156 ms` | `Sat, 19 Dec 2026 07:26:30 GMT` |
+| `arena-coding` | `public_leaderboard` | https://arena.ai/ | `http_200` | `125 ms` | — |
+| `swe-bench-verified` | `public_benchmark` | https://www.swebench.com/ | `http_200` | `141 ms` | `Fri, 18 Dec 2026 23:27:36 GMT` |
+| `livebench-coding` | `public_benchmark` | https://livebench.ai/ | `http_200` | `63 ms` | `Fri, 18 Dec 2026 18:39:59 GMT` |
+| `cloudflare-workers-docs` | `runtime_docs` | https://developers.cloudflare.com/workers/ | `http_200` | `93 ms` | — |

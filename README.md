@@ -17,24 +17,25 @@ CI-automated **Coding Best Practices** and **6-Stage SDLC Model Routing Matrix**
 ## Live Matrix Status & Latest Updates
 
 <!-- MATRIX_LIVE_STATS:START -->
-> **Last Updated:** `2026-12-19T11:09:56Z` · **Week:** `2026-W51` · **Sources:** `6/6 (100%)` (avg `192 ms`) · **CI Runs:** `31` · **Hash:** `b30ad13b11b4`
+> **Last Updated:** `2026-12-19T20:55:21Z` · **Week:** `2026-W51` · **Sources:** `8/8 (100%)` (avg `121 ms`) · **CI Runs:** `32` · **Hash:** `1061aa9c5e5a`
+> **Live Antigravity Sync:** Latest Launch `gemini-helium` (2026-12-18) · App `v2.42.0` · CLI `v1.5.30` · `11` active models tracked
 
 | Stage | Phase | Primary Model | Effort | `agy` Mode | Fallback Chain |
 | --- | --- | --- | --- | --- | --- |
-| 1. `triage` | Transcript Triage & Signal Classification | `gemini-4-hydrogen-high` | `medium` | `plan` | `gemini-4-hydrogen-high` → `gemini-4-neon-medium` → `gemini-3.8-flash-high` |
+| 1. `triage` | Transcript Triage & Signal Classification | `gemini-helium-high` | `medium` | `plan` | `gemini-helium-high` → `gemini-4-hydrogen-high` → `gemini-4-neon-medium` → `gemini-3.8-flash-high` |
 | 2. `research` | Deep Research & Technical Tradeoff Synthesis | `gemini-4-neon-high` | `high` | `plan` | `gemini-4-neon-high` → `gemini-4-carbon-high` → `claude-sonnet-5-5-high` |
 | 3. `consensus_specs` | Consensus Promotion & Requirements Specification | `gemini-4-neon-high` | `high` | `plan` | `gemini-4-neon-high` → `claude-sonnet-5-5-high` → `gemini-4-carbon-high` |
 | 4. `architecture` | System Architecture & Edge/Storage Blueprint | `claude-opus-5-5-high` | `high` | `plan` | `claude-opus-5-5-high` → `gemini-4-carbon-high` → `gemini-4-neon-xhigh` |
-| 5. `app_build` 🔒 | Full-Stack Web App Implementation (Gemini on Antigravity) | `gemini-4-neon-xhigh` | `xhigh` | `accept-edits` | `gemini-4-neon-xhigh` → `gemini-4-carbon-high` → `gemini-4-neon-high` → `gemini-4-hydrogen-high` → `gemini-4-argon-high` |
-| 6. `qa_deploy` | Verification, Security Scan & Cloudflare Deployment | `gemini-4-neon-high` | `high` | `accept-edits` | `gemini-4-neon-high` → `gemini-4-hydrogen-high` → `claude-sonnet-5-5-high` |
+| 5. `app_build` 🔒 | Full-Stack Web App Implementation (Gemini on Antigravity) | `gemini-4-neon-xhigh` | `xhigh` | `accept-edits` | `gemini-4-neon-xhigh` → `gemini-4-carbon-high` → `gemini-4-neon-high` → `gemini-helium-high` → `gemini-4-hydrogen-high` → `gemini-4-argon-high` |
+| 6. `qa_deploy` | Verification, Security Scan & Cloudflare Deployment | `gemini-4-neon-high` | `high` | `accept-edits` | `gemini-4-neon-high` → `gemini-helium-high` → `gemini-4-hydrogen-high` → `claude-sonnet-5-5-high` |
 
 ### Latest Changes & Updates
 
+- **`2026-12-19T20:55:21Z`** (`2026-W51`, `manual`): Stage `triage` primary model: `gemini-4-hydrogen-high` -> `gemini-helium-high`; Stage `app_build` fallback chain updated (6 models); Stage `app_build` best practices refined (5 guidelines) (+8 more)
 - **`2026-12-19T11:09:56Z`** (`2026-W51`, `ci-schedule`): Upstream update detected on `antigravity-docs` (Last-Modified: Sat, 19 Dec 2026 06:32:39 GMT); Upstream update detected on `antigravity-changelog` (Last-Modified: Sat, 19 Dec 2026 06:32:38 GMT); Upstream update detected on `swe-bench-verified` (Last-Modified: Fri, 18 Dec 2026 23:27:36 GMT) (+1 more)
 - **`2026-12-18T11:42:39Z`** (`2026-W51`, `ci-schedule`): Upstream update detected on `antigravity-docs` (Last-Modified: Fri, 18 Dec 2026 00:55:29 GMT); Upstream update detected on `antigravity-changelog` (Last-Modified: Fri, 18 Dec 2026 00:55:28 GMT); Upstream update detected on `livebench-coding` (Last-Modified: Fri, 18 Dec 2026 00:13:58 GMT)
 - **`2026-12-17T11:59:40Z`** (`2026-W51`, `ci-schedule`): Upstream update detected on `antigravity-docs` (Last-Modified: Wed, 16 Dec 2026 23:56:14 GMT); Upstream update detected on `antigravity-changelog` (Last-Modified: Wed, 16 Dec 2026 23:56:13 GMT); Upstream update detected on `livebench-coding` (Last-Modified: Wed, 16 Dec 2026 20:40:51 GMT)
 - **`2026-12-16T16:25:31Z`** (`2026-W51`, `ci-schedule`): Upstream update detected on `antigravity-docs` (Last-Modified: Wed, 16 Dec 2026 08:33:51 GMT); Upstream update detected on `antigravity-changelog` (Last-Modified: Wed, 16 Dec 2026 08:33:50 GMT)
-- **`2026-12-16T01:41:04Z`** (`2026-W51`, `ci-schedule`): Upstream update detected on `antigravity-docs` (Last-Modified: Tue, 15 Dec 2026 22:12:43 GMT); Upstream update detected on `antigravity-changelog` (Last-Modified: Tue, 15 Dec 2026 22:12:42 GMT)
 <!-- MATRIX_LIVE_STATS:END -->
 
 ---
@@ -110,6 +111,7 @@ When executing `app_build` via Antigravity (`agy`), iterate through `fallback_ch
 | [`llms.txt`](llms.txt) | Agent discovery manifest |
 | [`schema/routing.schema.json`](schema/routing.schema.json) | JSON Schema Draft 2020-12 contract |
 | [`scripts/generate_weekly_matrix.py`](scripts/generate_weekly_matrix.py) | Generator, live source prober, diff engine, README syncer, and `--check` validator |
+| [`scripts/upstream_sync.py`](scripts/upstream_sync.py) | Live Antigravity `releases.json` & `models.md` catalog parser and policy-locked stage auto-promoter |
 | [`scripts/build_site.py`](scripts/build_site.py) | Static GitHub Pages dashboard & API mirror builder (`docs/`) |
 | [`scripts/security_scan.py`](scripts/security_scan.py) | Zero-leak security & PII scanner |
 | [`docs/`](docs/) | Published GitHub Pages site (`index.html` + static JSON/Markdown mirrors) |
@@ -119,8 +121,8 @@ When executing `app_build` via Antigravity (`agy`), iterate through `fallback_ch
 ```bash
 pip install -r requirements.txt
 
-# Regenerate all artifacts (use --allow-live-fetch to probe live URLs)
-python scripts/generate_weekly_matrix.py --root . --allow-live-fetch
+# Regenerate all artifacts and auto-sync latest upstream Antigravity models
+python scripts/generate_weekly_matrix.py --root . --allow-live-fetch --sync-sources
 
 # Verify schema, policy lock, artifact parity, zero-leak hygiene, and tests
 python scripts/generate_weekly_matrix.py --root . --check
@@ -134,13 +136,15 @@ pytest -v
 
 ```mermaid
 flowchart LR
-    Cron["Daily 06:00 UTC Schedule\nor Manual Dispatch"] --> Gen["generate_weekly_matrix.py\n(--allow-live-fetch)"]
-    Gen -->|"Week rollover, upstream change,\nor force_update"| PR["Open PR\nchore/weekly-matrix-*"]
-    PR --> CI["Independent CI Verify\nSecurity + Schema + Pytest + Site Parity"]
+    Cron["Twice-Daily 06:17 & 18:17 UTC\nor Manual Dispatch"] --> Gen["generate_weekly_matrix.py\n(--allow-live-fetch --sync-sources)"]
+    Gen -->|"New model launch, upstream change,\nweek rollover, or force_update"| PR["Open PR\nchore/weekly-matrix-*"]
+    PR --> CI["Reusable CI Verify (ci.yml)\nSecurity + Schema + Pytest + Site Parity"]
     CI -->|"All Checks Green"| Merge["Auto Squash-Merge\nto main"]
-    Merge --> Pages["Deploy GitHub Pages\nmaximusmaximus.github.io/agentic-model-matrix"]
+    Merge --> Build["Build & Verify\nPages Artifact"]
+    Gen -->|"Pages drift detected\n(self-healing)"| Build
+    Build --> Pages["Deploy GitHub Pages (3x Retry)\n+ Live Endpoint Verification"]
 ```
 
-- **`.github/workflows/ci.yml`** — Runs on every push to `main` and every PR: security scan, JSON Schema validation, artifact parity check, and `pytest`.
-- **`.github/workflows/weekly-matrix.yml`** — Runs daily at `06:00 UTC` (always refreshing on Monday week rollovers, whenever upstream docs/benchmarks report changes, or on manual `workflow_dispatch`): regenerates all artifacts, opens a PR with live stats & diff summary, verifies CI, squash-merges cleanly, and deploys GitHub Pages.
-- **`.github/workflows/pages.yml`** — Publishes the verified `docs/` dashboard and static API to GitHub Pages on every push to `main` or manual dispatch.
+- **`.github/workflows/ci.yml`** — Reusable validation workflow running on every push to `main`, every PR, and via `workflow_call`: security scan, JSON Schema validation, artifact parity check, and `pytest`.
+- **`.github/workflows/weekly-matrix.yml`** — Runs twice daily at `06:17` and `18:17 UTC` (off-peak minutes; Monday morning always refreshes the weekly baseline to prevent GitHub's 60-day cron auto-disable): pulls the live Antigravity `releases.json` & `models.md` catalog, auto-promotes newly launched models into `sources.yaml` while preserving Stage 5's Gemini lock, verifies via `ci.yml`, squash-merges cleanly, splits Pages artifact build/deploy with 3x retry + live CDN verification, and self-heals GitHub Pages drift even on no-change runs.
+- **`.github/workflows/pages.yml`** — Publishes the verified `docs/` dashboard and static API to GitHub Pages on every push to `main` or manual dispatch, with artifact-visibility polling, 3x deploy retry, and live verification.

@@ -8,6 +8,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import generate_weekly_matrix as gen
 import security_scan
+import upstream_sync
 
 
 def test_routing_matrix_valid_and_pinned_to_gemini_antigravity():
@@ -101,3 +102,95 @@ def test_security_scan_detects_leaks():
     rules = {f["rule"] for f in findings}
     assert "github_token" in rules
     assert "tailscale_domain" in rules
+
+
+SAMPLE_MODELS_MD = """# Choose a model
+
+Most adjustable Gemini models offer `Low`, `Medium` (default), and `High` thinking levels. **Gemini 5 Nova**, **Gemini Neon**, **Gemini Helium** (which defaults to `High`), and **Gemini Hydrogen** add a fourth level labeled **`Extra`** in the model selector (`--model gemini-5-nova-xhigh`, `--model gemini-4-neon-xhigh`, `--model gemini-helium-xhigh`).
+
+## Reasoning model
+
+| Model | Free & Google AI Plus | Google AI Pro | Google AI Ultra | Enterprise |
+| --- | --- | --- | --- | --- |
+| ![](/icon.png)[Gemini 5 Nova](/blog/gemini-5-nova-in-google-antigravity) | ❌ | ✅ | ✅ | ✅ |
+| ![](/icon.png)[Gemini Neon](/blog/gemini-4-neon-in-google-antigravity) | ❌ | ✅† | ✅ | ✅ |
+| ![](/icon.png)[Gemini Carbon](/blog/gemini-4-carbon-in-google-antigravity) | ❌ | ✅† | ✅ | ✅ |
+| ![](/icon.png)[Gemini Helium](/blog/gemini-helium-in-google-antigravity) | ✅ | ✅ | ✅ | ✅ |
+| ![](/icon.png)[Gemini Hydrogen](/blog/gemini-4-hydrogen-in-google-antigravity) | ✅ | ✅ | ✅ | ✅ |
+| [Orchestrator](/docs/models#orchestrator) | ❌ | ✅† | ✅ | ✅‡ |
+| ![](/icon.png)[Gemini Argon](/blog/gemini-4-argon-in-google-antigravity) | ❌ | ❌ | ❌ | ✅ |
+| ![](/icon.png)[Gemini 3.8 Flash](/blog/gemini-3-8-flash-in-google-antigravity) | ❌ | ❌ | ❌ | ✅ |
+| ![](/icon.svg)Claude Sonnet 6.0 (thinking)\\*\\* | ❌ | ✅\\*\\* | ✅ | ✅ |
+| ![](/icon.svg)Claude Opus 6.0 (thinking)\\*\\* | ❌ | ✅\\*\\* | ✅ | ✅ |
+
+## Orchestrator
+
+| Role | Responsibilities | Supported models |
+| --- | --- | --- |
+| **Orchestrator Model** (planner) | Plans and reviews | [**Gemini 5 Nova**](/blog/gemini-5-nova-in-google-antigravity) (default), [**Gemini Neon**](#gemini-neon), [**Gemini Carbon**](/blog/gemini-4-carbon-in-google-antigravity), **Claude Opus 6.0** |
+| **Executor Model** | Edits and runs tests | [**Gemini Helium**](#gemini-helium), [**Gemini Hydrogen**](/blog/gemini-4-hydrogen-in-google-antigravity), [**Gemini Neon**](#gemini-neon), **Claude Sonnet 6.0** |
+"""
+
+SAMPLE_RELEASES_JSON = {
+    "schemaVersion": 1,
+    "contentHash": "sha256:abcdef1234567890",
+    "latest": {
+        "models": {"version": "gemini-5-nova", "date": "2027-01-15"},
+        "hub": {"version": "2.50.0", "date": "2027-01-14"},
+        "cli": {"version": "1.7.0", "date": "2027-01-13"},
+    },
+    "releases": [
+        {"product": "models", "version": "gemini-5-nova", "date": "2027-01-15", "description": "Gemini 5 Nova", "isModelLaunch": True},
+        {"product": "models", "version": "gemini-helium", "date": "2026-12-18", "description": "Gemini Helium", "isModelLaunch": True},
+        {"product": "models", "version": "gemini-4-neon", "date": "2026-11-18", "description": "Gemini 4 Neon", "isModelLaunch": True},
+        {"product": "models", "version": "gemini-4-hydrogen", "date": "2026-11-12", "description": "Gemini 4 Hydrogen", "isModelLaunch": True},
+        {"product": "models", "version": "gemini-4-carbon", "date": "2026-11-10", "description": "Gemini 4 Carbon", "isModelLaunch": True},
+        {"product": "models", "version": "gemini-4-argon", "date": "2026-10-13", "description": "Gemini 4 Argon", "isModelLaunch": True},
+        {"product": "models", "version": "gemini-3.8-flash", "date": "2026-09-02", "description": "Gemini 3.8 Flash", "isModelLaunch": True},
+    ],
+}
+
+
+def test_upstream_sync_promotes_new_models_and_preserves_stage5_lock():
+    rel_info = upstream_sync.parse_releases_json(SAMPLE_RELEASES_JSON)
+    models_info = upstream_sync.parse_models_markdown(SAMPLE_MODELS_MD, releases_info=rel_info)
+
+    assert "gemini-5-nova" in models_info["xhigh_models"]
+    assert "gemini-helium" in models_info["xhigh_models"]
+    assert "gemini-4-carbon" not in models_info["xhigh_models"]
+    assert models_info["orchestrator_planners"][0] == "gemini-5-nova"
+    assert models_info["orchestrator_executors"][0] == "gemini-helium"
+
+    catalog = {
+        "provider": "antigravity",
+        "status": "ok",
+        "active_models": models_info["active_models"],
+        "orchestrator": {
+            "planners": models_info["orchestrator_planners"],
+            "executors": models_info["orchestrator_executors"],
+        },
+        "xhigh_models": models_info["xhigh_models"],
+    }
+
+    routing = json.loads((ROOT / "routing.json").read_text(encoding="utf-8"))
+    synced, actions, deprecated = upstream_sync.sync_stages_with_catalog(routing["stages"], catalog)
+    assert actions, "Expected automatic promotion actions when newer models launch"
+    assert any("claude-opus-5-5" in d for d in deprecated)
+
+    by_id = {s["id"]: s for s in synced}
+    assert by_id["triage"]["primary_model"] == "gemini-helium-high"
+    assert by_id["research"]["primary_model"] == "gemini-5-nova-high"
+    assert by_id["architecture"]["primary_model"] == "claude-opus-6-0-high"
+    assert by_id["app_build"]["primary_model"] == "gemini-5-nova-xhigh"
+    assert all("gemini" in m.lower() for m in by_id["app_build"]["fallback_chain"])
+    assert "gemini-helium-high" in by_id["app_build"]["fallback_chain"]
+    assert "claude-sonnet-6-0-high" in by_id["qa_deploy"]["fallback_chain"]
+
+
+def test_upstream_sync_fails_safe_when_catalog_degraded():
+    routing = json.loads((ROOT / "routing.json").read_text(encoding="utf-8"))
+    orig = copy.deepcopy(routing["stages"])
+    synced, actions, deprecated = upstream_sync.sync_stages_with_catalog(orig, {"status": "degraded", "active_models": []})
+    assert synced == orig
+    assert actions == []
+    assert deprecated == []

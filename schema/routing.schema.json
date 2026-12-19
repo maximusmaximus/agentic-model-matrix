@@ -90,6 +90,18 @@
       "type": "array",
       "items": { "type": "string" }
     },
+    "upstream_catalog": {
+      "type": "object",
+      "properties": {
+        "provider": { "type": "string" },
+        "status": { "enum": ["ok", "degraded"] },
+        "errors": { "type": "array", "items": { "type": "string" } },
+        "active_models_count": { "type": "integer", "minimum": 0 },
+        "xhigh_models": { "type": "array", "items": { "type": "string" } },
+        "deprecated_in_previous_matrix": { "type": "array", "items": { "type": "string" } },
+        "auto_sync_actions": { "type": "array", "items": { "type": "string" } }
+      }
+    },
     "stages": {
       "type": "array",
       "minItems": 6,

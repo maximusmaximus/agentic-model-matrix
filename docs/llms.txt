@@ -6,9 +6,11 @@
 ## Live Metadata
 - Week ID: 2026-W51
 - Schema Version: 1.1.0
-- Last Updated (UTC): 2026-12-19T11:09:56Z
-- Content Hash: b30ad13b11b4c37fadc4c9feb2a8441a83204651320eaa3d866424443cf2d9f8
+- Last Updated (UTC): 2026-12-19T20:55:21Z
+- Content Hash: 1061aa9c5e5a3444c50ce1e0abf144a8c91bee35e42a557244a7b1d3f5fd0c13
 - Live Dashboard: https://maximusmaximus.github.io/agentic-model-matrix/
+- Latest Upstream Model Launch: gemini-helium (2026-12-18)
+- Antigravity Platform Versions: App v2.42.0 · CLI v1.5.30
 
 ## Primary Machine Endpoints (GitHub Pages — CORS enabled)
 - [Routing Matrix JSON](https://maximusmaximus.github.io/agentic-model-matrix/routing.json): Authoritative 6-stage model selection, effort, CLI modes, and ordered fallback chains.
@@ -26,9 +28,9 @@
 - https://raw.githubusercontent.com/maximusmaximus/agentic-model-matrix/main/BEST_PRACTICES.md
 
 ## Active Stage Summary
-- Stage 1 (triage): primary=gemini-4-hydrogen-high effort=medium mode=plan | chain=[gemini-4-hydrogen-high -> gemini-4-neon-medium -> gemini-3.8-flash-high]
+- Stage 1 (triage): primary=gemini-helium-high effort=medium mode=plan | chain=[gemini-helium-high -> gemini-4-hydrogen-high -> gemini-4-neon-medium -> gemini-3.8-flash-high]
 - Stage 2 (research): primary=gemini-4-neon-high effort=high mode=plan | chain=[gemini-4-neon-high -> gemini-4-carbon-high -> claude-sonnet-5-5-high]
 - Stage 3 (consensus_specs): primary=gemini-4-neon-high effort=high mode=plan | chain=[gemini-4-neon-high -> claude-sonnet-5-5-high -> gemini-4-carbon-high]
 - Stage 4 (architecture): primary=claude-opus-5-5-high effort=high mode=plan | chain=[claude-opus-5-5-high -> gemini-4-carbon-high -> gemini-4-neon-xhigh]
-- Stage 5 (app_build): primary=gemini-4-neon-xhigh effort=xhigh mode=accept-edits | chain=[gemini-4-neon-xhigh -> gemini-4-carbon-high -> gemini-4-neon-high -> gemini-4-hydrogen-high -> gemini-4-argon-high]
-- Stage 6 (qa_deploy): primary=gemini-4-neon-high effort=high mode=accept-edits | chain=[gemini-4-neon-high -> gemini-4-hydrogen-high -> claude-sonnet-5-5-high]
+- Stage 5 (app_build): primary=gemini-4-neon-xhigh effort=xhigh mode=accept-edits | chain=[gemini-4-neon-xhigh -> gemini-4-carbon-high -> gemini-4-neon-high -> gemini-helium-high -> gemini-4-hydrogen-high -> gemini-4-argon-high]
+- Stage 6 (qa_deploy): primary=gemini-4-neon-high effort=high mode=accept-edits | chain=[gemini-4-neon-high -> gemini-helium-high -> gemini-4-hydrogen-high -> claude-sonnet-5-5-high]
