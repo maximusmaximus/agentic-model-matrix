@@ -2,8 +2,13 @@
 
 Automated ledger of every matrix update, routing diff, and live source probe recorded by CI.
 
-- **Last Updated (UTC):** `2026-12-19T20:55:21Z`
-- **Recorded Runs:** `32` (retained up to `52`)
+- **Last Updated (UTC):** `2026-12-19T20:58:06Z`
+- **Recorded Runs:** `33` (retained up to `52`)
+
+## 2026-12-19T20:58:06Z — `2026-W51` (telemetry refresh)
+
+- **Trigger:** `workflow_dispatch` | **Hash:** `1061aa9c5e5a` | **Sources:** `8/8 healthy, avg 227 ms`
+- Refreshed live source telemetry and dashboard (no routing policy changes).
 
 ## 2026-12-19T20:55:21Z — `2026-W51` (routing change)
 

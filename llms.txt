@@ -6,7 +6,7 @@
 ## Live Metadata
 - Week ID: 2026-W51
 - Schema Version: 1.1.0
-- Last Updated (UTC): 2026-12-19T20:55:21Z
+- Last Updated (UTC): 2026-12-19T20:58:06Z
 - Content Hash: 1061aa9c5e5a3444c50ce1e0abf144a8c91bee35e42a557244a7b1d3f5fd0c13
 - Live Dashboard: https://maximusmaximus.github.io/agentic-model-matrix/
 - Latest Upstream Model Launch: gemini-helium (2026-12-18)
