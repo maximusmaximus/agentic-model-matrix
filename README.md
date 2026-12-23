@@ -17,8 +17,8 @@ CI-automated **Coding Best Practices** and **6-Stage SDLC Model Routing Matrix**
 ## Live Matrix Status & Latest Updates
 
 <!-- MATRIX_LIVE_STATS:START -->
-> **Last Updated:** `2026-12-22T23:03:50Z` · **Week:** `2026-W52` · **Sources:** `8/8 (100%)` (avg `121 ms`) · **CI Runs:** `38` · **Hash:** `1061aa9c5e5a`
-> **Live Antigravity Sync:** Latest Launch `gemini-helium` (2026-12-18) · App `v2.42.0` · CLI `v1.5.30` · `11` active models tracked
+> **Last Updated:** `2026-12-23T13:45:14Z` · **Week:** `2026-W52` · **Sources:** `8/8 (100%)` (avg `120 ms`) · **CI Runs:** `39` · **Hash:** `1061aa9c5e5a`
+> **Live Antigravity Sync:** Latest Launch `gemini-helium` (2026-12-18) · App `v2.43.0` · CLI `v1.5.30` · `11` active models tracked
 
 | Stage | Phase | Primary Model | Effort | `agy` Mode | Fallback Chain |
 | --- | --- | --- | --- | --- | --- |
@@ -31,11 +31,11 @@ CI-automated **Coding Best Practices** and **6-Stage SDLC Model Routing Matrix**
 
 ### Latest Changes & Updates
 
+- **`2026-12-23T13:45:14Z`** (`2026-W52`, `ci-schedule`): Upstream update detected on `antigravity-releases-api` (Last-Modified: Wed, 23 Dec 2026 08:14:26 GMT); Upstream update detected on `antigravity-models-catalog` (Last-Modified: Wed, 23 Dec 2026 08:14:33 GMT); Upstream update detected on `antigravity-docs` (Last-Modified: Wed, 23 Dec 2026 08:14:35 GMT) (+3 more)
 - **`2026-12-22T23:03:50Z`** (`2026-W52`, `ci-schedule`): Upstream update detected on `antigravity-releases-api` (Last-Modified: Tue, 22 Dec 2026 21:56:33 GMT); Upstream update detected on `antigravity-models-catalog` (Last-Modified: Tue, 22 Dec 2026 21:56:37 GMT); Upstream update detected on `antigravity-docs` (Last-Modified: Tue, 22 Dec 2026 21:56:39 GMT) (+3 more)
 - **`2026-12-22T13:57:37Z`** (`2026-W52`, `ci-schedule`): Upstream update detected on `antigravity-releases-api` (Last-Modified: Tue, 22 Dec 2026 08:57:31 GMT); Upstream update detected on `antigravity-models-catalog` (Last-Modified: Tue, 22 Dec 2026 08:57:35 GMT); Upstream update detected on `antigravity-docs` (Last-Modified: Tue, 22 Dec 2026 08:57:37 GMT) (+2 more)
 - **`2026-12-22T00:32:19Z`** (`2026-W52`, `ci-schedule`): Upstream update detected on `antigravity-releases-api` (Last-Modified: Mon, 21 Dec 2026 21:15:07 GMT); Upstream update detected on `antigravity-models-catalog` (Last-Modified: Mon, 21 Dec 2026 21:15:10 GMT); Upstream update detected on `antigravity-docs` (Last-Modified: Mon, 21 Dec 2026 21:15:12 GMT) (+1 more)
 - **`2026-12-21T15:13:43Z`** (`2026-W52`, `ci-schedule`): ISO week rolled over: 2026-W51 -> 2026-W52; Upstream update detected on `antigravity-releases-api` (Last-Modified: Mon, 21 Dec 2026 08:25:43 GMT); Upstream update detected on `antigravity-models-catalog` (Last-Modified: Mon, 21 Dec 2026 08:25:47 GMT) (+4 more)
-- **`2026-12-20T21:34:49Z`** (`2026-W51`, `ci-schedule`): Upstream update detected on `antigravity-releases-api` (Last-Modified: Sun, 20 Dec 2026 20:53:07 GMT); Upstream update detected on `antigravity-models-catalog` (Last-Modified: Sun, 20 Dec 2026 20:53:11 GMT); Upstream update detected on `antigravity-docs` (Last-Modified: Sun, 20 Dec 2026 20:53:13 GMT) (+2 more)
 <!-- MATRIX_LIVE_STATS:END -->
 
 ---
