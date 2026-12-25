@@ -2,9 +2,9 @@
 
 - **Week:** `2026-W52`
 - **Schema Version:** `1.1.0`
-- **Generated At (UTC):** `2026-12-25T13:43:03Z`
+- **Generated At (UTC):** `2026-12-25T22:52:07Z`
 - **Content Hash:** `1061aa9c5e5a`
-- **Evaluation Sources:** `8/8` healthy (avg probe latency `163 ms`)
+- **Evaluation Sources:** `8/8` healthy (avg probe latency `158 ms`)
 - **Governance:** PR-merge gated (`requires_pr_merge: true`) — CI validates security, schema, tests, and site parity before merge.
 - **App Build Policy:** **Stage 5 (`app_build`) is strictly pinned to Gemini models running on Antigravity (`agy`)** with an ordered quota fallback chain.
 - **Live Antigravity Catalog Sync:** latest model `gemini-helium` (2026-12-18), App `v2.43.1`, CLI `v1.5.30` (`11` active models)
@@ -132,11 +132,11 @@
 
 | Source ID | Kind | URL | Status | Latency | Last-Modified |
 | --- | --- | --- | --- | --- | --- |
-| `antigravity-releases-api` | `platform_api` | https://antigravity.google/api/releases.json | `http_200` | `139 ms` | `Fri, 25 Dec 2026 03:48:09 GMT` |
-| `antigravity-models-catalog` | `model_catalog` | https://antigravity.google/docs/models.md | `http_200` | `163 ms` | `Fri, 25 Dec 2026 03:48:16 GMT` |
-| `antigravity-docs` | `platform_docs` | https://antigravity.google/docs | `http_200` | `238 ms` | `Fri, 25 Dec 2026 03:48:18 GMT` |
-| `antigravity-changelog` | `platform_changelog` | https://antigravity.google/changelog | `http_200` | `183 ms` | `Fri, 25 Dec 2026 03:48:16 GMT` |
-| `arena-coding` | `public_leaderboard` | https://arena.ai/ | `http_200` | `213 ms` | — |
-| `swe-bench-verified` | `public_benchmark` | https://www.swebench.com/ | `http_200` | `150 ms` | `Tue, 22 Dec 2026 19:51:50 GMT` |
-| `livebench-coding` | `public_benchmark` | https://livebench.ai/ | `http_200` | `133 ms` | `Tue, 22 Dec 2026 20:53:18 GMT` |
-| `cloudflare-workers-docs` | `runtime_docs` | https://developers.cloudflare.com/workers/ | `http_200` | `86 ms` | — |
+| `antigravity-releases-api` | `platform_api` | https://antigravity.google/api/releases.json | `http_200` | `153 ms` | `Fri, 25 Dec 2026 21:58:52 GMT` |
+| `antigravity-models-catalog` | `model_catalog` | https://antigravity.google/docs/models.md | `http_200` | `120 ms` | `Fri, 25 Dec 2026 21:58:57 GMT` |
+| `antigravity-docs` | `platform_docs` | https://antigravity.google/docs | `http_200` | `253 ms` | `Fri, 25 Dec 2026 21:58:59 GMT` |
+| `antigravity-changelog` | `platform_changelog` | https://antigravity.google/changelog | `http_200` | `226 ms` | `Fri, 25 Dec 2026 21:58:58 GMT` |
+| `arena-coding` | `public_leaderboard` | https://arena.ai/ | `http_200` | `153 ms` | — |
+| `swe-bench-verified` | `public_benchmark` | https://www.swebench.com/ | `http_200` | `150 ms` | `Fri, 25 Dec 2026 19:54:12 GMT` |
+| `livebench-coding` | `public_benchmark` | https://livebench.ai/ | `http_200` | `131 ms` | `Tue, 22 Dec 2026 20:53:18 GMT` |
+| `cloudflare-workers-docs` | `runtime_docs` | https://developers.cloudflare.com/workers/ | `http_200` | `81 ms` | — |
