@@ -2,9 +2,24 @@
   "schema_version": "1.1.0",
   "repository": "maximusmaximus/agentic-model-matrix",
   "max_entries": 52,
-  "updated_at": "2026-12-29T23:35:42Z",
+  "updated_at": "2026-12-30T14:17:13Z",
   "total_runs": 52,
   "runs": [
+    {
+      "timestamp": "2026-12-30T14:17:13Z",
+      "week_id": "2026-W53",
+      "schema_version": "1.1.0",
+      "content_hash": "1061aa9c5e5a3444c50ce1e0abf144a8c91bee35e42a557244a7b1d3f5fd0c13",
+      "trigger": "ci-schedule",
+      "routing_changed": false,
+      "sources_healthy": 8,
+      "sources_total": 8,
+      "avg_latency_ms": 90.6,
+      "changes": [
+        "Upstream update detected on `swe-bench-verified` (Last-Modified: Wed, 30 Dec 2026 08:22:07 GMT)",
+        "Upstream update detected on `livebench-coding` (Last-Modified: Wed, 30 Dec 2026 04:28:48 GMT)"
+      ]
+    },
     {
       "timestamp": "2026-12-29T23:35:42Z",
       "week_id": "2026-W53",
@@ -861,20 +876,6 @@
         "Source `livebench-coding` status: `configured` -> `http_200`",
         "Source `cloudflare-workers-docs` status: `configured` -> `http_200`",
         "Removed evaluation source `lmarena-coding`"
-      ]
-    },
-    {
-      "timestamp": "2026-11-17T20:38:51Z",
-      "week_id": "2026-W47",
-      "schema_version": "1.0.0",
-      "content_hash": "c8ff92c089f3eacd7bc2df0ba2370e6c8deb20841bdd65cf146c07582127ae29",
-      "trigger": "initial-baseline",
-      "routing_changed": true,
-      "sources_healthy": 0,
-      "sources_total": 5,
-      "avg_latency_ms": null,
-      "changes": [
-        "Initial weekly best-practices & SDLC model routing matrix baseline."
       ]
     }
   ]
