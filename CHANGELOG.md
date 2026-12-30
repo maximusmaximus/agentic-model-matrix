@@ -2,8 +2,14 @@
 
 Automated ledger of every matrix update, routing diff, and live source probe recorded by CI.
 
-- **Last Updated (UTC):** `2026-12-29T23:35:42Z`
+- **Last Updated (UTC):** `2026-12-30T14:17:13Z`
 - **Recorded Runs:** `52` (retained up to `52`)
+
+## 2026-12-30T14:17:13Z — `2026-W53` (telemetry refresh)
+
+- **Trigger:** `ci-schedule` | **Hash:** `1061aa9c5e5a` | **Sources:** `8/8 healthy, avg 91 ms`
+- Upstream update detected on `swe-bench-verified` (Last-Modified: Wed, 30 Dec 2026 08:22:07 GMT)
+- Upstream update detected on `livebench-coding` (Last-Modified: Wed, 30 Dec 2026 04:28:48 GMT)
 
 ## 2026-12-29T23:35:42Z — `2026-W53` (telemetry refresh)
 
@@ -403,8 +409,3 @@ Automated ledger of every matrix update, routing diff, and live source probe rec
 - Source `livebench-coding` status: `configured` -> `http_200`
 - Source `cloudflare-workers-docs` status: `configured` -> `http_200`
 - Removed evaluation source `lmarena-coding`
-
-## 2026-11-17T20:38:51Z — `2026-W47` (routing change)
-
-- **Trigger:** `initial-baseline` | **Hash:** `c8ff92c089f3` | **Sources:** `0/5 healthy`
-- Initial weekly best-practices & SDLC model routing matrix baseline.
