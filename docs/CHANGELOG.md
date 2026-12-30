@@ -2,8 +2,17 @@
 
 Automated ledger of every matrix update, routing diff, and live source probe recorded by CI.
 
-- **Last Updated (UTC):** `2026-12-30T14:17:13Z`
+- **Last Updated (UTC):** `2026-12-30T23:37:10Z`
 - **Recorded Runs:** `52` (retained up to `52`)
+
+## 2026-12-30T23:37:10Z — `2026-W53` (telemetry refresh)
+
+- **Trigger:** `ci-schedule` | **Hash:** `1061aa9c5e5a` | **Sources:** `8/8 healthy, avg 126 ms`
+- Upstream update detected on `antigravity-releases-api` (Last-Modified: Wed, 30 Dec 2026 20:20:28 GMT)
+- Upstream update detected on `antigravity-models-catalog` (Last-Modified: Wed, 30 Dec 2026 20:21:34 GMT)
+- Upstream update detected on `antigravity-docs` (Last-Modified: Wed, 30 Dec 2026 20:21:56 GMT)
+- Upstream update detected on `antigravity-changelog` (Last-Modified: Wed, 30 Dec 2026 20:21:56 GMT)
+- Antigravity CLI release updated: `1.5.30` -> `1.6.6` (2026-12-30)
 
 ## 2026-12-30T14:17:13Z — `2026-W53` (telemetry refresh)
 
@@ -390,22 +399,3 @@ Automated ledger of every matrix update, routing diff, and live source probe rec
 
 - **Trigger:** `workflow_dispatch` | **Hash:** `b30ad13b11b4` | **Sources:** `6/6 healthy, avg 178 ms`
 - Upstream update detected on `livebench-coding` (Last-Modified: Tue, 17 Nov 2026 21:07:20 GMT)
-
-## 2026-11-19T15:56:02Z — `2026-W47` (routing change)
-
-- **Trigger:** `review-upgrade` | **Hash:** `b30ad13b11b4` | **Sources:** `6/6 healthy, avg 114 ms`
-- Schema version updated: v1.0.0 -> v1.1.0
-- Stage `triage` primary model: `gemini-3.8-flash-high` -> `gemini-4-hydrogen-high`
-- Stage `research` primary model: `gemini-4-carbon-high` -> `gemini-4-neon-high`
-- Stage `consensus_specs` primary model: `gemini-4-hydrogen-high` -> `gemini-4-neon-high`
-- Stage `architecture` fallback chain updated (3 models)
-- Stage `app_build` primary model: `gemini-4-hydrogen-xhigh` -> `gemini-4-neon-xhigh`
-- Stage `app_build` best practices refined (5 guidelines)
-- Stage `qa_deploy` primary model: `gemini-4-carbon-high` -> `gemini-4-neon-high`
-- Source `antigravity-docs` status: `configured` -> `http_200`
-- Added evaluation source `antigravity-changelog` (https://antigravity.google/changelog)
-- Added evaluation source `arena-coding` (https://arena.ai/)
-- Source `swe-bench-verified` status: `configured` -> `http_200`
-- Source `livebench-coding` status: `configured` -> `http_200`
-- Source `cloudflare-workers-docs` status: `configured` -> `http_200`
-- Removed evaluation source `lmarena-coding`
