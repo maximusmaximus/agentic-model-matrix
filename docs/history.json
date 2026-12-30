@@ -2,9 +2,27 @@
   "schema_version": "1.1.0",
   "repository": "maximusmaximus/agentic-model-matrix",
   "max_entries": 52,
-  "updated_at": "2026-12-30T14:17:13Z",
+  "updated_at": "2026-12-30T23:37:10Z",
   "total_runs": 52,
   "runs": [
+    {
+      "timestamp": "2026-12-30T23:37:10Z",
+      "week_id": "2026-W53",
+      "schema_version": "1.1.0",
+      "content_hash": "1061aa9c5e5a3444c50ce1e0abf144a8c91bee35e42a557244a7b1d3f5fd0c13",
+      "trigger": "ci-schedule",
+      "routing_changed": false,
+      "sources_healthy": 8,
+      "sources_total": 8,
+      "avg_latency_ms": 125.8,
+      "changes": [
+        "Upstream update detected on `antigravity-releases-api` (Last-Modified: Wed, 30 Dec 2026 20:20:28 GMT)",
+        "Upstream update detected on `antigravity-models-catalog` (Last-Modified: Wed, 30 Dec 2026 20:21:34 GMT)",
+        "Upstream update detected on `antigravity-docs` (Last-Modified: Wed, 30 Dec 2026 20:21:56 GMT)",
+        "Upstream update detected on `antigravity-changelog` (Last-Modified: Wed, 30 Dec 2026 20:21:56 GMT)",
+        "Antigravity CLI release updated: `1.5.30` -> `1.6.6` (2026-12-30)"
+      ]
+    },
     {
       "timestamp": "2026-12-30T14:17:13Z",
       "week_id": "2026-W53",
@@ -848,34 +866,6 @@
       "avg_latency_ms": 177.7,
       "changes": [
         "Upstream update detected on `livebench-coding` (Last-Modified: Tue, 17 Nov 2026 21:07:20 GMT)"
-      ]
-    },
-    {
-      "timestamp": "2026-11-19T15:56:02Z",
-      "week_id": "2026-W47",
-      "schema_version": "1.1.0",
-      "content_hash": "b30ad13b11b4c37fadc4c9feb2a8441a83204651320eaa3d866424443cf2d9f8",
-      "trigger": "review-upgrade",
-      "routing_changed": true,
-      "sources_healthy": 6,
-      "sources_total": 6,
-      "avg_latency_ms": 114.5,
-      "changes": [
-        "Schema version updated: v1.0.0 -> v1.1.0",
-        "Stage `triage` primary model: `gemini-3.8-flash-high` -> `gemini-4-hydrogen-high`",
-        "Stage `research` primary model: `gemini-4-carbon-high` -> `gemini-4-neon-high`",
-        "Stage `consensus_specs` primary model: `gemini-4-hydrogen-high` -> `gemini-4-neon-high`",
-        "Stage `architecture` fallback chain updated (3 models)",
-        "Stage `app_build` primary model: `gemini-4-hydrogen-xhigh` -> `gemini-4-neon-xhigh`",
-        "Stage `app_build` best practices refined (5 guidelines)",
-        "Stage `qa_deploy` primary model: `gemini-4-carbon-high` -> `gemini-4-neon-high`",
-        "Source `antigravity-docs` status: `configured` -> `http_200`",
-        "Added evaluation source `antigravity-changelog` (https://antigravity.google/changelog)",
-        "Added evaluation source `arena-coding` (https://arena.ai/)",
-        "Source `swe-bench-verified` status: `configured` -> `http_200`",
-        "Source `livebench-coding` status: `configured` -> `http_200`",
-        "Source `cloudflare-workers-docs` status: `configured` -> `http_200`",
-        "Removed evaluation source `lmarena-coding`"
       ]
     }
   ]
