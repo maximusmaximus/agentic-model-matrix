@@ -6,11 +6,11 @@
 ## Live Metadata
 - Week ID: 2026-W53
 - Schema Version: 1.1.0
-- Last Updated (UTC): 2026-12-30T23:37:10Z
+- Last Updated (UTC): 2026-12-31T14:29:27Z
 - Content Hash: 1061aa9c5e5a3444c50ce1e0abf144a8c91bee35e42a557244a7b1d3f5fd0c13
 - Live Dashboard: https://maximusmaximus.github.io/agentic-model-matrix/
 - Latest Upstream Model Launch: gemini-helium (2026-12-18)
-- Antigravity Platform Versions: App v2.43.1 · CLI v1.6.6
+- Antigravity Platform Versions: App v2.43.1 · CLI v1.6.7
 
 ## Primary Machine Endpoints (GitHub Pages — CORS enabled)
 - [Routing Matrix JSON](https://maximusmaximus.github.io/agentic-model-matrix/routing.json): Authoritative 6-stage model selection, effort, CLI modes, and ordered fallback chains.
