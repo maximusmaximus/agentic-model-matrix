@@ -2,9 +2,28 @@
   "schema_version": "1.1.0",
   "repository": "maximusmaximus/agentic-model-matrix",
   "max_entries": 52,
-  "updated_at": "2026-12-30T23:37:10Z",
+  "updated_at": "2026-12-31T14:29:27Z",
   "total_runs": 52,
   "runs": [
+    {
+      "timestamp": "2026-12-31T14:29:27Z",
+      "week_id": "2026-W53",
+      "schema_version": "1.1.0",
+      "content_hash": "1061aa9c5e5a3444c50ce1e0abf144a8c91bee35e42a557244a7b1d3f5fd0c13",
+      "trigger": "ci-schedule",
+      "routing_changed": false,
+      "sources_healthy": 8,
+      "sources_total": 8,
+      "avg_latency_ms": 79.9,
+      "changes": [
+        "Upstream update detected on `antigravity-releases-api` (Last-Modified: Thu, 31 Dec 2026 06:29:45 GMT)",
+        "Upstream update detected on `antigravity-models-catalog` (Last-Modified: Thu, 31 Dec 2026 06:30:43 GMT)",
+        "Upstream update detected on `antigravity-docs` (Last-Modified: Thu, 31 Dec 2026 06:31:02 GMT)",
+        "Upstream update detected on `antigravity-changelog` (Last-Modified: Thu, 31 Dec 2026 06:31:02 GMT)",
+        "Upstream update detected on `swe-bench-verified` (Last-Modified: Thu, 31 Dec 2026 09:00:19 GMT)",
+        "Antigravity CLI release updated: `1.6.6` -> `1.6.7` (2026-12-31)"
+      ]
+    },
     {
       "timestamp": "2026-12-30T23:37:10Z",
       "week_id": "2026-W53",
@@ -852,20 +871,6 @@
       "avg_latency_ms": 140.1,
       "changes": [
         "Upstream update detected on `livebench-coding` (Last-Modified: Tue, 17 Nov 2026 21:07:21 GMT)"
-      ]
-    },
-    {
-      "timestamp": "2026-11-19T16:05:28Z",
-      "week_id": "2026-W47",
-      "schema_version": "1.1.0",
-      "content_hash": "b30ad13b11b4c37fadc4c9feb2a8441a83204651320eaa3d866424443cf2d9f8",
-      "trigger": "workflow_dispatch",
-      "routing_changed": false,
-      "sources_healthy": 6,
-      "sources_total": 6,
-      "avg_latency_ms": 177.7,
-      "changes": [
-        "Upstream update detected on `livebench-coding` (Last-Modified: Tue, 17 Nov 2026 21:07:20 GMT)"
       ]
     }
   ]
