@@ -2,9 +2,26 @@
   "schema_version": "1.1.0",
   "repository": "maximusmaximus/agentic-model-matrix",
   "max_entries": 52,
-  "updated_at": "2026-12-31T23:35:10Z",
+  "updated_at": "2027-01-01T14:55:57Z",
   "total_runs": 52,
   "runs": [
+    {
+      "timestamp": "2027-01-01T14:55:57Z",
+      "week_id": "2026-W53",
+      "schema_version": "1.1.0",
+      "content_hash": "1061aa9c5e5a3444c50ce1e0abf144a8c91bee35e42a557244a7b1d3f5fd0c13",
+      "trigger": "ci-schedule",
+      "routing_changed": false,
+      "sources_healthy": 8,
+      "sources_total": 8,
+      "avg_latency_ms": 106.4,
+      "changes": [
+        "Upstream update detected on `antigravity-releases-api` (Last-Modified: Thu, 31 Dec 2026 18:46:44 GMT)",
+        "Upstream update detected on `antigravity-models-catalog` (Last-Modified: Thu, 31 Dec 2026 18:47:37 GMT)",
+        "Upstream update detected on `antigravity-docs` (Last-Modified: Thu, 31 Dec 2026 18:47:54 GMT)",
+        "Upstream update detected on `antigravity-changelog` (Last-Modified: Thu, 31 Dec 2026 18:47:53 GMT)"
+      ]
+    },
     {
       "timestamp": "2026-12-31T23:35:10Z",
       "week_id": "2026-W53",
@@ -858,22 +875,6 @@
       "changes": [
         "Upstream update detected on `antigravity-docs` (Last-Modified: Sat, 21 Nov 2026 05:31:54 GMT)",
         "Upstream update detected on `antigravity-changelog` (Last-Modified: Sat, 21 Nov 2026 05:31:54 GMT)"
-      ]
-    },
-    {
-      "timestamp": "2026-11-20T14:29:53Z",
-      "week_id": "2026-W47",
-      "schema_version": "1.1.0",
-      "content_hash": "b30ad13b11b4c37fadc4c9feb2a8441a83204651320eaa3d866424443cf2d9f8",
-      "trigger": "ci-schedule",
-      "routing_changed": false,
-      "sources_healthy": 6,
-      "sources_total": 6,
-      "avg_latency_ms": 125.5,
-      "changes": [
-        "Upstream update detected on `antigravity-docs` (Last-Modified: Fri, 20 Nov 2026 04:04:49 GMT)",
-        "Upstream update detected on `antigravity-changelog` (Last-Modified: Fri, 20 Nov 2026 04:04:49 GMT)",
-        "Upstream update detected on `livebench-coding` (Last-Modified: Thu, 19 Nov 2026 18:01:32 GMT)"
       ]
     }
   ]
