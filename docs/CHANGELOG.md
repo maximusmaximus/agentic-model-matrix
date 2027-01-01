@@ -2,8 +2,16 @@
 
 Automated ledger of every matrix update, routing diff, and live source probe recorded by CI.
 
-- **Last Updated (UTC):** `2027-01-01T14:55:57Z`
+- **Last Updated (UTC):** `2027-01-01T23:35:15Z`
 - **Recorded Runs:** `52` (retained up to `52`)
+
+## 2027-01-01T23:35:15Z — `2026-W53` (telemetry refresh)
+
+- **Trigger:** `ci-schedule` | **Hash:** `1061aa9c5e5a` | **Sources:** `8/8 healthy, avg 150 ms`
+- Upstream update detected on `antigravity-releases-api` (Last-Modified: Fri, 01 Jan 2027 21:31:14 GMT)
+- Upstream update detected on `antigravity-models-catalog` (Last-Modified: Fri, 01 Jan 2027 21:32:03 GMT)
+- Upstream update detected on `antigravity-docs` (Last-Modified: Fri, 01 Jan 2027 21:32:20 GMT)
+- Upstream update detected on `antigravity-changelog` (Last-Modified: Fri, 01 Jan 2027 21:32:19 GMT)
 
 ## 2027-01-01T14:55:57Z — `2026-W53` (telemetry refresh)
 
@@ -402,9 +410,3 @@ Automated ledger of every matrix update, routing diff, and live source probe rec
 - **Trigger:** `ci-schedule` | **Hash:** `b30ad13b11b4` | **Sources:** `6/6 healthy, avg 100 ms`
 - Upstream update detected on `antigravity-docs` (Last-Modified: Sun, 22 Nov 2026 04:59:28 GMT)
 - Upstream update detected on `antigravity-changelog` (Last-Modified: Sun, 22 Nov 2026 04:59:28 GMT)
-
-## 2026-11-21T13:49:37Z — `2026-W47` (telemetry refresh)
-
-- **Trigger:** `ci-schedule` | **Hash:** `b30ad13b11b4` | **Sources:** `6/6 healthy, avg 114 ms`
-- Upstream update detected on `antigravity-docs` (Last-Modified: Sat, 21 Nov 2026 05:31:54 GMT)
-- Upstream update detected on `antigravity-changelog` (Last-Modified: Sat, 21 Nov 2026 05:31:54 GMT)
